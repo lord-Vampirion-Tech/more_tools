@@ -63,5 +63,6 @@
   "item.more_tools.netherite_big_omni_tool": "Незеритовый большой универсальный инструмент",
   "item.more_tools.netherite_omni_tool": "Незеритовый универсальный инструмент",
   "item.more_tools.netherite_broadsword": "Незеритовый палаш",
-  "item.more_tools.netherite_dagger": "Незеритовый кинжал"
+  "item.more_tools.netherite_dagger": "Незеритовый кинжал",
+  "item.more_tools.size": "Область добычи: %1$s × %1$s × %2$s"
 }
