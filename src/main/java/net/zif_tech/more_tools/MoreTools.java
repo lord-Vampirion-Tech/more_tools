@@ -1,9 +1,8 @@
 package net.zif_tech.more_tools;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.common.Mod;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +14,5 @@ public final class MoreTools {
 
     public MoreTools(IEventBus modEventBus, ModContainer modContainer) {
         LOGGER.info("More Tools is loading.");
-
-        NeoForge.EVENT_BUS.register(this);
     }
 }
