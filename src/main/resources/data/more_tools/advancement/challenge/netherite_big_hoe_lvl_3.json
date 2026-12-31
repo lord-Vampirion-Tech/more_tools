@@ -1,0 +1,35 @@
+{
+  "parent": "more_tools:challenge/netherite_big_hoe",
+  "display": {
+    "icon": {
+      "id": "more_tools:netherite_big_hoe_lvl_3"
+    },
+    "title": {
+      "translate": "advancements.more_tools.netherite_big_hoe_lvl_3.title"
+    },
+    "description": {
+      "translate": "advancements.more_tools.netherite_big_hoe_lvl_3.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "has_netherite_big_hoe_lvl_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "more_tools:netherite_big_hoe_lvl_3"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_netherite_big_hoe_lvl_3"
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "advancements.more_tools.netherite_big_hoe.description": "Obtain a Netherite Big Hoe",
-  "advancements.more_tools.netherite_big_hoe.title": "Now think about why you need this",
+  "advancements.more_tools.netherite_big_hoe.description": "Obtain a Netherite Big Hoe. The field is impressed. Probably.",
+  "advancements.more_tools.netherite_big_hoe.title": "Was the regular one not enough?",
   "item.more_tools.area": "Area of effect: [%1$s×%2$s×%3$s]",
   "item.more_tools.diamond_big_hoe": "Diamond Big Hoe",
   "item.more_tools.diamond_big_hoe_lvl_2": "Diamond Big Hoe II",
@@ -66,5 +66,7 @@
   "item.more_tools.stone_hammer": "Stone Hammer",
   "item.more_tools.stone_omni_tool": "Stone Omni Tool",
   "itemGroup.more_tools.more_tools_group": "More Tools",
-  "mod.more_tools.name": "More Tools"
+  "mod.more_tools.name": "More Tools",
+  "advancements.more_tools.netherite_big_hoe_lvl_3.title": "You have a problem",
+  "advancements.more_tools.netherite_big_hoe_lvl_3.description": "Obtain a Netherite Big Hoe III. At this point, even the crops are concerned."
 }
