@@ -1,31 +1,36 @@
 package net.zif_tech.more_tools.util;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.resources.ResourceLocation;
 import net.zif_tech.more_tools.MoreTools;
 
-import java.awt.*;
-import java.util.function.Supplier;
-
-public class ModComponents {
-  public static final DeferredRegister.DataComponents COMPONENTS =
-    DeferredRegister.createDataComponents(
-      Registries.DATA_COMPONENT_TYPE,
-      MoreTools.MOD_ID
+public final class ModComponents {
+    public static final DataComponentType<Integer> SIZE = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            ResourceLocation.fromNamespaceAndPath(MoreTools.MOD_ID, "size"),
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build()
     );
 
-  public static final Supplier<DataComponentType<Integer>> SIZE =
-    COMPONENTS.registerComponentType("size", builder -> builder
-      .persistent(Codec.INT)
-      .networkSynchronized(ByteBufCodecs.VAR_INT)
+    public static final DataComponentType<Integer> DEEP = Registry.register(
+            Registries.DATA_COMPONENT_TYPE,
+            ResourceLocation.fromNamespaceAndPath(MoreTools.MOD_ID, "deep"),
+            DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build()
     );
 
-  public static final Supplier<DataComponentType<Integer>> DEEP =
-    COMPONENTS.registerComponentType("deep", builder -> builder
-      .persistent(Codec.INT)
-      .networkSynchronized(ByteBufCodecs.VAR_INT)
-    );
+    private ModComponents() {
+    }
+
+    public static void initialize() {
+        MoreTools.LOGGER.info("Registering {} item components", MoreTools.MOD_ID);
+    }
 }
