@@ -22,6 +22,7 @@ public final class MoreTools {
         ModComponents.COMPONENTS.register(modEventBus);
 
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onLeftClickBlock);
+        NeoForge.EVENT_BUS.addListener(ModCustomItem::onPlayerLogout);
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onBlockBreak);
 
         LOGGER.info("More Tools is loading.");
