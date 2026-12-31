@@ -47,11 +47,20 @@ public final class ModAreaPreview {
       && blockHit.getType() == HitResult.Type.BLOCK ? blockHit : null;
 
     ModHammerItem hammer = stack.getItem() instanceof ModHammerItem item ? item : null;
+    boolean validTarget = hammer != null && hit != null
+      && isValidTarget(minecraft, stack, hammer, hit);
+
+    // Never leave a stale preview visible while aiming at a block the hammer
+    // cannot mine. Other hide conditions still use the fade-out animation.
+    if (hit != null && hammer != null && !validTarget) {
+      visibility = 0.0F;
+      PREVIEW_BLOCKS.clear();
+      return;
+    }
+
     boolean shouldShow = !minecraft.options.hideGui
       && !minecraft.player.isShiftKeyDown()
-      && hammer != null
-      && hit != null
-      && isValidTarget(minecraft, stack, hammer, hit);
+      && validTarget;
 
     float target = shouldShow ? 1.0F : 0.0F;
     float step = Math.max(0.0F, event.getPartialTick().getRealtimeDeltaTicks()) * FADE_SPEED;

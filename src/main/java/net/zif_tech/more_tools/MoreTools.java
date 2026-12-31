@@ -2,8 +2,9 @@ package net.zif_tech.more_tools;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.DistExecutor;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.zif_tech.more_tools.client.ModAreaPreview;
 import net.zif_tech.more_tools.item.ModCreativeTabs;
@@ -19,7 +20,7 @@ public final class MoreTools {
     public static final String MOD_ID = "more_tools";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public MoreTools(IEventBus modEventBus) {
+    public MoreTools(IEventBus modEventBus, ModContainer modContainer) {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
@@ -29,9 +30,8 @@ public final class MoreTools {
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onPlayerLogout);
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onBlockBreak);
 
-        if (FMLEnvironment.dist == Dist.CLIENT) {
-            NeoForge.EVENT_BUS.addListener(ModAreaPreview::onRenderLevel);
-        }
+        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () ->
+                NeoForge.EVENT_BUS.addListener(ModAreaPreview::onRenderLevel));
 
         LOGGER.info("More Tools is loading.");
     }
