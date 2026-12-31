@@ -59,6 +59,13 @@ public final class ModCustomItem {
       return;
     }
 
+    // The primary block must be mineable by this hammer; otherwise do not
+    // trigger area mining (for example, gravel with a pickaxe).
+    BlockState initialState = player.level().getBlockState(event.getPos());
+    if (!hammer.isCorrectToolForDrops(initialStack, initialState)) {
+      return;
+    }
+
     int size = Math.max(0, hammer.getSize(initialStack));
     int deep = Math.max(0, hammer.getDeep(initialStack));
     Direction face = pending.face();
