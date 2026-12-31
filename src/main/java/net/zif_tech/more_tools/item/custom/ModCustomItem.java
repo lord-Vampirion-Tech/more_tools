@@ -32,47 +32,52 @@ public final class ModCustomItem {
     }
 
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (BREAKING_AREA.get() || !(event.getPlayer() instanceof ServerPlayer player)
-                || player.isShiftKeyDown()) {
+        if (BREAKING_AREA.get() || !(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
 
         PendingBreak pending = PENDING_BREAKS.remove(player.getUUID());
-        if (pending == null || !pending.pos().equals(event.getPos())) {
+        if (pending == null || player.isShiftKeyDown() || event.isCanceled()
+                || pending.face() == null || !pending.pos().equals(event.getPos())) {
             return;
         }
 
-        ItemStack stack = player.getMainHandItem();
-        if (!(stack.getItem() instanceof ModHammerItem hammer)) {
+        ItemStack initialStack = player.getMainHandItem();
+        if (!(initialStack.getItem() instanceof ModHammerItem hammer)) {
             return;
         }
 
+        int size = Math.max(0, hammer.getSize(initialStack));
+        int deep = Math.max(0, hammer.getDeep(initialStack));
         Direction face = pending.face();
-        int size = hammer.getSize(stack);
-        int deep = hammer.getDeep(stack);
-        BlockPos origin = event.getPos();
-        BlockPos center = face.getAxis() == Direction.Axis.Y ? origin : origin.above();
+
+        boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
+        BlockPos center = horizontalFace && size > 0
+                ? event.getPos().above()
+                : event.getPos();
 
         Direction left = getLeft(face);
-        Direction up = face.getAxis() == Direction.Axis.Y ? Direction.NORTH : Direction.UP;
-        Direction right = left.getOpposite();
-        Direction down = up.getOpposite();
+        Direction up = horizontalFace ? Direction.UP : Direction.NORTH;
         Direction forward = face.getOpposite();
+
+        Offset start = horizontalFace && size > 0
+                ? new Offset(0, -1, 0)
+                : new Offset(0, 0, 0);
 
         ArrayDeque<Offset> queue = new ArrayDeque<>();
         Set<Offset> visited = new HashSet<>();
-        Offset start = face.getAxis() == Direction.Axis.Y
-                ? new Offset(0, 0, 0)
-                : new Offset(0, -1, 0);
-
-        queue.add(start);
+        queue.addLast(start);
         visited.add(start);
 
         BREAKING_AREA.set(true);
         try {
-            while (!queue.isEmpty() && !stack.isEmpty() && stack.getItem() == hammer) {
-                Offset current = queue.removeFirst();
+            while (!queue.isEmpty()) {
+                ItemStack stack = player.getMainHandItem();
+                if (stack.isEmpty() || stack.getItem() != hammer) {
+                    break;
+                }
 
+                Offset current = queue.removeFirst();
                 if (!current.equals(start)) {
                     BlockPos target = center.relative(left, current.left())
                             .relative(up, current.up())
@@ -81,6 +86,7 @@ public final class ModCustomItem {
                     destroyBlock(player, hammer, stack, target);
                 }
 
+                // Preserve the requested BFS order: left, up, right, down, then forward.
                 add(queue, visited, current.move(1, 0, 0), size, deep);
                 add(queue, visited, current.move(0, 1, 0), size, deep);
                 add(queue, visited, current.move(-1, 0, 0), size, deep);
@@ -88,7 +94,7 @@ public final class ModCustomItem {
                 add(queue, visited, current.move(0, 0, 1), size, deep);
             }
         } finally {
-            BREAKING_AREA.set(false);
+            BREAKING_AREA.remove();
         }
     }
 
@@ -106,7 +112,8 @@ public final class ModCustomItem {
                             Offset offset, int size, int deep) {
         if (Math.abs(offset.left()) <= size
                 && Math.abs(offset.up()) <= size
-                && offset.depth() >= 0 && offset.depth() <= deep
+                && offset.depth() >= 0
+                && offset.depth() <= deep
                 && visited.add(offset)) {
             queue.addLast(offset);
         }
