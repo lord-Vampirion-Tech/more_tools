@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/STONE/stone_dagger"
+    "layer0": "more_tools:item/stone/stone_dagger"
   }
 }

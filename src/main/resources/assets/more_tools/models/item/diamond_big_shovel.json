@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/DIAMOND/diamond_big_shovel"
+    "layer0": "more_tools:item/diamond/diamond_big_shovel"
   }
 }

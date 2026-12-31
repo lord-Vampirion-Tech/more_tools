@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/IRON/iron_hammer"
+    "layer0": "more_tools:item/iron/iron_hammer"
   }
 }

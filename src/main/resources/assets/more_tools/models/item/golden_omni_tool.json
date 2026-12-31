@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/GOLDEN/golden_omni_tool"
+    "layer0": "more_tools:item/golden/golden_omni_tool"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/NETHERITE/netherite_big_shovel_lvl_2"
+    "layer0": "more_tools:item/netherite/netherite_big_shovel_lvl_2"
   }
 }

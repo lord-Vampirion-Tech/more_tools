@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "more_tools:item/NETHERITE/netherite_broadsword"
+    "layer0": "more_tools:item/netherite/netherite_broadsword"
   }
 }
