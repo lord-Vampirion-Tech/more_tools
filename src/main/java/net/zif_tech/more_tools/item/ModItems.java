@@ -21,7 +21,7 @@ public final class ModItems {
   public static final DeferredItem<Item> STONE_BIG_SHOVEL = ITEMS.register("stone_big_shovel", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> STONE_CLEAVER = ITEMS.register("stone_cleaver", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> STONE_HAMMER = ITEMS.register("stone_hammer", () -> new ModHammerItem(
-    materialTool(Tiers.STONE, 3.5f, 1f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.STONE, 3.5f, 1f), 2f, -2.8f, 1, 0
   ));
   public static final DeferredItem<Item> STONE_BIG_HOE = ITEMS.register("stone_big_hoe", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> STONE_OMNI_TOOL = ITEMS.register("stone_omni_tool", () -> new Item(new Item.Properties()));
@@ -32,13 +32,13 @@ public final class ModItems {
   public static final DeferredItem<Item> IRON_BIG_SHOVEL = ITEMS.register("iron_big_shovel", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> IRON_CLEAVER = ITEMS.register("iron_cleaver", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> IRON_HAMMER = ITEMS.register("iron_hammer", () -> new ModHammerItem(
-    materialTool(Tiers.IRON, 3.5f, 1f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.IRON, 3.5f, 1f), 2f, -2.8f, 1, 0
   ));
   public static final DeferredItem<Item> IRON_BIG_HOE = ITEMS.register("iron_big_hoe", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> IRON_BIG_SHOVEL_LVL_2 = ITEMS.register("iron_big_shovel_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> IRON_CLEAVER_LVL_2 = ITEMS.register("iron_cleaver_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> IRON_HAMMER_LVL_2 = ITEMS.register("iron_hammer_lvl_2", () -> new ModHammerItem(
-    materialTool(Tiers.IRON, 4.5f, 1.5f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.IRON, 4.5f, 1.5f), 2f, -2.8f, 2, 0
   ));
   public static final DeferredItem<Item> IRON_BIG_HOE_LVL_2 = ITEMS.register("iron_big_hoe_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> IRON_BIG_OMNI_TOOL = ITEMS.register("iron_big_omni_tool", () -> new Item(new Item.Properties()));
@@ -50,13 +50,13 @@ public final class ModItems {
   public static final DeferredItem<Item> GOLDEN_BIG_SHOVEL = ITEMS.register("golden_big_shovel", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> GOLDEN_CLEAVER = ITEMS.register("golden_cleaver", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> GOLDEN_HAMMER = ITEMS.register("golden_hammer", () -> new ModHammerItem(
-    materialTool(Tiers.GOLD, 2f, 2f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.GOLD, 2f, 2f), 2f, -2.8f, 1, 0
   ));
   public static final DeferredItem<Item> GOLDEN_BIG_HOE = ITEMS.register("golden_big_hoe", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> GOLDEN_BIG_SHOVEL_LVL_2 = ITEMS.register("golden_big_shovel_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> GOLDEN_CLEAVER_LVL_2 = ITEMS.register("golden_cleaver_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> GOLDEN_HAMMER_LVL_2 = ITEMS.register("golden_hammer_lvl_2", () -> new ModHammerItem(
-    materialTool(Tiers.GOLD, 3f, 3f), 3f, -1.8f, new Item.Properties()
+    materialTool(Tiers.GOLD, 3f, 3f), 3f, -1.8f, 2, 0
   ));
   public static final DeferredItem<Item> GOLDEN_BIG_HOE_LVL_2 = ITEMS.register("golden_big_hoe_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> GOLDEN_BIG_OMNI_TOOL = ITEMS.register("golden_big_omni_tool", () -> new Item(new Item.Properties()));
@@ -68,19 +68,19 @@ public final class ModItems {
   public static final DeferredItem<Item> DIAMOND_BIG_SHOVEL = ITEMS.register("diamond_big_shovel", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_CLEAVER = ITEMS.register("diamond_cleaver", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> DIAMOND_HAMMER = ITEMS.register("diamond_hammer", () -> new ModHammerItem(
-    materialTool(Tiers.DIAMOND, 3.5f, 1f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.DIAMOND, 3.5f, 1f), 2f, -2.8f, 1, 0
   ));
   public static final DeferredItem<Item> DIAMOND_BIG_HOE = ITEMS.register("diamond_big_hoe", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_BIG_SHOVEL_LVL_2 = ITEMS.register("diamond_big_shovel_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_CLEAVER_LVL_2 = ITEMS.register("diamond_cleaver_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> DIAMOND_HAMMER_LVL_2 = ITEMS.register("diamond_hammer_lvl_2", () -> new ModHammerItem(
-    materialTool(Tiers.DIAMOND, 4.5f, 1.5f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.DIAMOND, 4.5f, 1.5f), 2f, -2.8f, 2, 0
   ));
   public static final DeferredItem<Item> DIAMOND_BIG_HOE_LVL_2 = ITEMS.register("diamond_big_hoe_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_BIG_SHOVEL_LVL_3 = ITEMS.register("diamond_big_shovel_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_CLEAVER_LVL_3 = ITEMS.register("diamond_cleaver_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> DIAMOND_HAMMER_LVL_3 = ITEMS.register("diamond_hammer_lvl_3", () -> new ModHammerItem(
-    materialTool(Tiers.DIAMOND, 5.5f, 2f), 2f, -2.6f, new Item.Properties()
+    materialTool(Tiers.DIAMOND, 5.5f, 2f), 2f, -2.6f, 2, 2
   ));
   public static final DeferredItem<Item> DIAMOND_BIG_HOE_LVL_3 = ITEMS.register("diamond_big_hoe_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> DIAMOND_BIG_OMNI_TOOL = ITEMS.register("diamond_big_omni_tool", () -> new Item(new Item.Properties()));
@@ -92,19 +92,19 @@ public final class ModItems {
   public static final DeferredItem<Item> NETHERITE_BIG_SHOVEL = ITEMS.register("netherite_big_shovel", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_CLEAVER = ITEMS.register("netherite_cleaver", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> NETHERITE_HAMMER = ITEMS.register("netherite_hammer", () -> new ModHammerItem(
-    materialTool(Tiers.NETHERITE, 3.5f, 1f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.NETHERITE, 3.5f, 1f), 2f, -2.8f, 1, 0
   ));
   public static final DeferredItem<Item> NETHERITE_BIG_HOE = ITEMS.register("netherite_big_hoe", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_BIG_SHOVEL_LVL_2 = ITEMS.register("netherite_big_shovel_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_CLEAVER_LVL_2 = ITEMS.register("netherite_cleaver_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> NETHERITE_HAMMER_LVL_2 = ITEMS.register("netherite_hammer_lvl_2", () -> new ModHammerItem(
-    materialTool(Tiers.NETHERITE, 4.5f, 1.5f), 2f, -2.8f, new Item.Properties()
+    materialTool(Tiers.NETHERITE, 4.5f, 1.5f), 2f, -2.8f, 2, 2
   ));
   public static final DeferredItem<Item> NETHERITE_BIG_HOE_LVL_2 = ITEMS.register("netherite_big_hoe_lvl_2", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_BIG_SHOVEL_LVL_3 = ITEMS.register("netherite_big_shovel_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_CLEAVER_LVL_3 = ITEMS.register("netherite_cleaver_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<ModHammerItem> NETHERITE_HAMMER_LVL_3 = ITEMS.register("netherite_hammer_lvl_3", () -> new ModHammerItem(
-    materialTool(Tiers.NETHERITE, 5.5f, 2f), 2f, -2.6f, new Item.Properties()
+    materialTool(Tiers.NETHERITE, 5.5f, 2f), 2f, -2.6f, 3, 2
   ));
   public static final DeferredItem<Item> NETHERITE_BIG_HOE_LVL_3 = ITEMS.register("netherite_big_hoe_lvl_3", () -> new Item(new Item.Properties()));
   public static final DeferredItem<Item> NETHERITE_BIG_OMNI_TOOL = ITEMS.register("netherite_big_omni_tool", () -> new Item(new Item.Properties()));
