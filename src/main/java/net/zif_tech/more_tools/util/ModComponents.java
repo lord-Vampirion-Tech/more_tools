@@ -1,14 +1,11 @@
 package net.zif_tech.more_tools.util;
 
 import com.mojang.serialization.Codec;
-import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.zif_tech.more_tools.MoreTools;
-import org.intellij.lang.annotations.Identifier;
 
 import java.awt.*;
 import java.util.function.Supplier;

@@ -10,12 +10,12 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 public final class ModCustomItem {
 
     private static final ThreadLocal<Boolean> BREAKING_AREA =
-            ThreadLocal.withInitial(() -> false);
+      ThreadLocal.withInitial(() -> false);
 
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
         if (BREAKING_AREA.get()
-                || !(event.getPlayer() instanceof ServerPlayer player)
-                || player.isShiftKeyDown()) {
+          || !(event.getPlayer() instanceof ServerPlayer player)
+          || player.isShiftKeyDown()) {
             return;
         }
 
@@ -44,7 +44,7 @@ public final class ModCustomItem {
                         for (int depth = 0; depth <= deep; depth++) {
                             if (x == 0 && z == 0 && depth == 0) continue;
                             target.set(origin.getX() + x, origin.getY() + depth * depthDirection,
-                                    origin.getZ() + z);
+                              origin.getZ() + z);
                             destroyBlock(player, hammer, stack, target);
                         }
                     }
@@ -59,7 +59,7 @@ public final class ModCustomItem {
                         for (int depth = 0; depth <= deep; depth++) {
                             if (x == 0 && y == 0 && depth == 0) continue;
                             target.set(origin.getX() + x, origin.getY() + y,
-                                    origin.getZ() + depth * depthDirection);
+                              origin.getZ() + depth * depthDirection);
                             destroyBlock(player, hammer, stack, target);
                         }
                     }
@@ -73,7 +73,7 @@ public final class ModCustomItem {
                     for (int depth = 0; depth <= deep; depth++) {
                         if (y == 0 && z == 0 && depth == 0) continue;
                         target.set(origin.getX() + depth * depthDirection, origin.getY() + y,
-                                origin.getZ() + z);
+                          origin.getZ() + z);
                         destroyBlock(player, hammer, stack, target);
                     }
                 }

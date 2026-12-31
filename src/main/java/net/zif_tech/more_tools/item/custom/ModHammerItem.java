@@ -14,45 +14,45 @@ import java.util.List;
 
 public class ModHammerItem extends PickaxeItem {
 
-    public ModHammerItem(
-            Tier tier,
-            float attackDamage,
-            float attackSpeed,
-            int size,
-            int deep
-    ) {
-        super(
-                tier,
-                new Item.Properties()
-                        .component(ModComponents.SIZE.get(), size)
-                        .component(ModComponents.DEEP.get(), deep)
-                        .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed))
-        );
-    }
+  public ModHammerItem(
+    Tier tier,
+    float attackDamage,
+    float attackSpeed,
+    int size,
+    int deep
+  ) {
+    super(
+      tier,
+      new Item.Properties()
+        .component(ModComponents.SIZE.get(), size)
+        .component(ModComponents.DEEP.get(), deep)
+        .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed))
+    );
+  }
 
-    public int getSize(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.SIZE.get(), 0);
-    }
+  public int getSize(ItemStack stack) {
+    return stack.getOrDefault(ModComponents.SIZE.get(), 0);
+  }
 
-    public int getDeep(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.DEEP.get(), 0);
-    }
+  public int getDeep(ItemStack stack) {
+    return stack.getOrDefault(ModComponents.DEEP.get(), 0);
+  }
 
-    @Override
-    public void appendHoverText(
-            ItemStack stack,
-            Item.TooltipContext context,
-            List<Component> tooltip,
-            TooltipFlag flag
-    ) {
-        int width = getSize(stack) * 2 + 1;
-        int depth = getDeep(stack) + 1;
+  @Override
+  public void appendHoverText(
+    ItemStack stack,
+    Item.TooltipContext context,
+    List<Component> tooltip,
+    TooltipFlag flag
+  ) {
+    int width = getSize(stack) * 2 + 1;
+    int depth = getDeep(stack) + 1;
 
-        tooltip.add(
-                Component.translatable("item.more_tools.size", width, depth)
-                        .withStyle(ChatFormatting.GOLD)
-        );
+    tooltip.add(
+      Component.translatable("item.more_tools.size", width, depth)
+        .withStyle(ChatFormatting.GOLD)
+    );
 
-        super.appendHoverText(stack, context, tooltip, flag);
-    }
+    super.appendHoverText(stack, context, tooltip, flag);
+  }
 }
