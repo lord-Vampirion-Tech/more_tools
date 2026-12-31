@@ -1,0 +1,12 @@
+// 1.21.1	2026-12-31T19:04:48.4104544	Tags for minecraft:item mod id more_tools
+704916592572bd48d3ef4194d215ff290b8e388d data/minecraft/tags/item/enchantable/durability.json
+704916592572bd48d3ef4194d215ff290b8e388d data/minecraft/tags/item/enchantable/mining.json
+e38734961dc65ab905fd09e6763aa558247fe353 data/minecraft/tags/item/enchantable/sharp_weapon.json
+5887d0698c17b51e0f557e7626e98541cf6286c7 data/more_tools/tags/item/big_axes.json
+964aba1e7d2285222b5006d69237e087afb396e4 data/more_tools/tags/item/big_hoes.json
+a054116b9ac575469461493438f20c139278a24a data/more_tools/tags/item/big_shovels.json
+5ad52b569809325b60064996f07a26905f4a8b93 data/more_tools/tags/item/big_swords.json
+bf25e8a5fd5a4e4279eacfee3ce8e916b8cc1669 data/more_tools/tags/item/big_tools.json
+86e07d4cb887e60ecf14c40ef61a7c122b905c3b data/more_tools/tags/item/bix_pickaxes.json
+2e03235a1b1e301f9842a6633b0f6a4880e7f2d1 data/more_tools/tags/item/omni_tools.json
+5c98fbea58dbcaf5a8d5079ad36e27bfb75fd9fa data/more_tools/tags/item/small_swords.json
