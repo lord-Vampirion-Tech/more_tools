@@ -1,11 +1,7 @@
 package net.zif_tech.more_tools.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +24,7 @@ public final class ModAreaPreview {
 
   private static final float FILL_ALPHA = 0.12F;
   private static final float OUTLINE_ALPHA = 0.95F;
-  private static final float OUTLINE_WIDTH = 5.0F;
+  private static final float OUTLINE_THICKNESS = 0.06F;
 
   private static final List<BlockPos> PREVIEW_BLOCKS = new ArrayList<>();
 
@@ -76,7 +72,6 @@ public final class ModAreaPreview {
     try {
       float fillAlpha = FILL_ALPHA;
       float outlineAlpha = OUTLINE_ALPHA;
-      RenderSystem.lineWidth(OUTLINE_WIDTH);
 
       for (BlockPos pos : PREVIEW_BLOCKS) {
         DebugRenderer.renderFilledBox(
@@ -85,11 +80,10 @@ public final class ModAreaPreview {
           1.0F, 1.0F, 1.0F, fillAlpha
         );
       }
-      renderOutline(poseStack, buffers.getBuffer(RenderType.lines()), outlineAlpha);
+      renderOutline(poseStack, buffers, outlineAlpha);
 
       buffers.endBatch();
     } finally {
-      RenderSystem.lineWidth(1.0F);
       poseStack.popPose();
     }
   }
@@ -101,7 +95,9 @@ public final class ModAreaPreview {
     return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
   }
 
-  private static void renderOutline(PoseStack poseStack, VertexConsumer consumer, float alpha) {
+  private static void renderOutline(PoseStack poseStack,
+                                    net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers,
+                                    float alpha) {
     Set<BlockPos> blocks = new HashSet<>(PREVIEW_BLOCKS);
     Map<Edge, Set<Direction>> edges = new HashMap<>();
 
@@ -149,8 +145,6 @@ public final class ModAreaPreview {
       }
     }
 
-    PoseStack.Pose pose = poseStack.last();
-    int colorAlpha = Math.round(255.0F * alpha);
     for (Map.Entry<Edge, Set<Direction>> entry : edges.entrySet()) {
       // Coplanar face seams have only one normal and are intentionally hidden.
       if (entry.getValue().size() < 2) {
@@ -158,12 +152,32 @@ public final class ModAreaPreview {
       }
 
       Edge edge = entry.getKey();
-      consumer.addVertex(pose, edge.first.x, edge.first.y, edge.first.z)
-        .setColor(255, 255, 255, colorAlpha)
-        .setNormal(pose, 0.0F, 1.0F, 0.0F);
-      consumer.addVertex(pose, edge.second.x, edge.second.y, edge.second.z)
-        .setColor(255, 255, 255, colorAlpha)
-        .setNormal(pose, 0.0F, 1.0F, 0.0F);
+      double half = OUTLINE_THICKNESS * 0.5;
+      double minX = Math.min(edge.first.x, edge.second.x);
+      double minY = Math.min(edge.first.y, edge.second.y);
+      double minZ = Math.min(edge.first.z, edge.second.z);
+      double maxX = Math.max(edge.first.x, edge.second.x);
+      double maxY = Math.max(edge.first.y, edge.second.y);
+      double maxZ = Math.max(edge.first.z, edge.second.z);
+
+      if (minX == maxX) {
+        minX -= half;
+        maxX += half;
+      }
+      if (minY == maxY) {
+        minY -= half;
+        maxY += half;
+      }
+      if (minZ == maxZ) {
+        minZ -= half;
+        maxZ += half;
+      }
+
+      DebugRenderer.renderFilledBox(
+        poseStack, buffers,
+        new AABB(minX, minY, minZ, maxX, maxY, maxZ),
+        1.0F, 1.0F, 1.0F, alpha
+      );
     }
   }
 
