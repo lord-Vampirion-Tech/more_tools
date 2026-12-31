@@ -15,6 +15,9 @@
     ],
     "client": [
       "net.zif_tech.more_tools.client.MoreToolsClient"
+    ],
+    "fabric-datagen": [
+      "net.zif_tech.more_tools.datagen.ModDataGenerator"
     ]
   },
   "depends": {

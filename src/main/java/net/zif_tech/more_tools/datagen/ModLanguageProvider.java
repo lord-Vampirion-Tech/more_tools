@@ -1,21 +1,24 @@
 package net.zif_tech.more_tools.datagen;
 
-import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.zif_tech.more_tools.MoreTools;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
+
+import java.util.concurrent.CompletableFuture;
 import java.util.Map;
 
-public final class ModLanguageProvider extends LanguageProvider {
+public final class ModLanguageProvider extends FabricLanguageProvider {
     private final Map<String, String> translations;
 
-    public ModLanguageProvider(PackOutput output, String locale, Map<String, String> translations) {
-        super(output, MoreTools.MOD_ID, locale);
+    public ModLanguageProvider(FabricDataOutput output, String locale,
+                               CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, locale, registries);
         this.translations = translations;
     }
 
     @Override
-    protected void addTranslations() {
-        translations.forEach(this::add);
+    public void generateTranslations(HolderLookup.Provider registries, TranslationBuilder translationsBuilder) {
+        translations.forEach(translationsBuilder::add);
     }
 
     public static final Map<String, String> EN_US = Map.<String, String>ofEntries(

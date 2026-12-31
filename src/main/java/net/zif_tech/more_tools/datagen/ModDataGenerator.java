@@ -1,30 +1,23 @@
 package net.zif_tech.more_tools.datagen;
 
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.zif_tech.more_tools.item.ModItems;
+import net.zif_tech.more_tools.util.ModComponents;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.Objects;
 
-public final class ModDataGenerator {
-    public static void gatherData(GatherDataEvent event) {
-        var generator = event.getGenerator();
-        var output = generator.getPackOutput();
-        var existingFileHelper = event.getExistingFileHelper();
+public final class ModDataGenerator implements DataGeneratorEntrypoint {
+    @Override
+    public void onInitializeDataGenerator(FabricDataGenerator generator) {
+        ModComponents.initialize();
+        Objects.requireNonNull(ModItems.STONE_BIG_SHOVEL);
 
-        generator.addProvider(event.includeClient(),
-                new ModItemModelProvider(output, existingFileHelper));
-        generator.addProvider(event.includeClient(),
-                new ModLanguageProvider(output, "en_us", ModLanguageProvider.EN_US));
-        generator.addProvider(event.includeClient(),
-                new ModLanguageProvider(output, "ru_ru", ModLanguageProvider.RU_RU));
-
-        generator.addProvider(event.includeServer(),
-                new ModItemTagProvider(output, event.getLookupProvider(),
-                        CompletableFuture.completedFuture(null), existingFileHelper));
-        generator.addProvider(event.includeServer(),
-                new ModRecipeProvider(output, event.getLookupProvider()));
-    }
-
-    private ModDataGenerator() {
+        FabricDataGenerator.Pack pack = generator.createPack();
+        pack.addProvider(ModItemModelProvider::new);
+        pack.addProvider(output -> new ModLanguageProvider(output, "en_us", generator.getRegistries()));
+        pack.addProvider(output -> new ModLanguageProvider(output, "ru_ru", generator.getRegistries()));
+        pack.addProvider(ModItemTagProvider::new);
+        pack.addProvider(ModRecipeProvider::new);
     }
 }
