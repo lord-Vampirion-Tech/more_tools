@@ -31,7 +31,8 @@ public final class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    public void generate(RecipeOutput output) {Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
+    public void generate(RecipeOutput output) {
+        Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
 
         // Netherite smithing upgrades.
         smithing(output, ModItems.DIAMOND_BIG_SHOVEL, Items.NETHERITE_BLOCK, ModItems.NETHERITE_BIG_SHOVEL);
