@@ -11,7 +11,8 @@ public final class ModLanguageProvider extends FabricLanguageProvider {
     private final Map<String, String> translations;
 
     public ModLanguageProvider(FabricDataOutput output, String locale,
-                               CompletableFuture<HolderLookup.Provider> registries) {
+                               CompletableFuture<HolderLookup.Provider> registries,
+                               Map<String, String> translations) {
         super(output, locale, registries);
         this.translations = translations;
     }

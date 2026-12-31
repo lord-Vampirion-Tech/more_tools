@@ -35,6 +35,7 @@ public final class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(registryLookup, exporter) {
             @Override
             public void buildRecipes() {
+        RecipeOutput output = exporter;
         Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
 
         // Netherite smithing upgrades.
