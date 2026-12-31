@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:husbandry/obtain_netherite_hoe",
+  "display": {
+    "icon": {
+      "id": "more_tools:netherite_big_hoe"
+    },
+    "title": {
+      "translate": "advancements.more_tools.netherite_big_hoe.title"
+    },
+    "description": {
+      "translate": "advancements.more_tools.netherite_big_hoe.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_netherite_big_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "more_tools:netherite_big_hoe"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_netherite_big_hoe"
+    ]
+  ]
+}
