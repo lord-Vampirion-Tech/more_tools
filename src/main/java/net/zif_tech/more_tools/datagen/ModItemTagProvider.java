@@ -109,6 +109,10 @@ public final class ModItemTagProvider extends ItemTagsProvider {
       .addTag(ModTags.Items.OMNI_TOOLS)
       .addTag(ModTags.Items.BIG_TOOLS);
 
+    tag(ItemTags.MINING_LOOT_ENCHANTABLE)
+      .addTag(ModTags.Items.OMNI_TOOLS)
+      .addTag(ModTags.Items.BIG_TOOLS);
+
     tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
       .addTag(ModTags.Items.OMNI_TOOLS);
 
