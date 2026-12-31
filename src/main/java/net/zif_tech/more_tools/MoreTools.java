@@ -18,8 +18,8 @@ public final class MoreTools implements ModInitializer {
         ModComponents.initialize();
 
         // Loading these classes performs their static registry registrations.
-        ModItems.STONE_BIG_SHOVEL;
-        ModCreativeTabs.MORE_TOOLS;
+        java.util.Objects.requireNonNull(ModItems.STONE_BIG_SHOVEL);
+        java.util.Objects.requireNonNull(ModCreativeTabs.MORE_TOOLS);
 
         ModCustomItem.initialize();
 
