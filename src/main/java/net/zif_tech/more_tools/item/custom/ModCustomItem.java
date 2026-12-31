@@ -66,7 +66,7 @@ public final class ModCustomItem {
     boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
     // Shift the side-mining plane down by its radius minus one.
     BlockPos center = horizontalFace && size > 0
-      ? event.getPos().below(size - 1)
+      ? event.getPos().below(size + 1)
       : event.getPos();
 
     Direction left = getLeft(face);
@@ -113,11 +113,10 @@ public final class ModCustomItem {
 
   private static Direction getLeft(Direction face) {
     return switch (face) {
-      case NORTH -> Direction.WEST;
+      case NORTH, UP, DOWN -> Direction.WEST;
       case SOUTH -> Direction.EAST;
       case EAST -> Direction.NORTH;
       case WEST -> Direction.SOUTH;
-      case UP, DOWN -> Direction.WEST;
     };
   }
 
