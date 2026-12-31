@@ -15,6 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.minecraft.world.item.DiggerItem;
 import net.zif_tech.more_tools.item.custom.ModAreaToolItem;
+import net.zif_tech.more_tools.item.custom.ModAreaShape;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,7 +50,7 @@ public final class ModAreaPreview {
 
     ModAreaToolItem areaTool = stack.getItem() instanceof ModAreaToolItem item ? item : null;
     DiggerItem digger = stack.getItem() instanceof DiggerItem item ? item : null;
-    boolean validTarget = areaTool != null && digger != null && hit != null
+    boolean validTarget = areaTool != null && areaTool.shouldBreakArea() && digger != null && hit != null
       && isValidTarget(minecraft, stack, digger, hit);
 
     boolean shouldShow = !minecraft.options.hideGui
@@ -201,49 +202,7 @@ public final class ModAreaPreview {
     }
   }
 
-  private static void updatePreview(Minecraft minecraft, ItemStack stack,
-                                    ModAreaToolItem areaTool, DiggerItem digger, BlockHitResult hit) {
-    PREVIEW_BLOCKS.clear();
-
-    int size = Math.max(0, areaTool.getSize(stack));
-    int deep = Math.max(0, areaTool.getDeep(stack));
-    Direction face = hit.getDirection();
-    BlockPos center = getCenter(hit.getBlockPos(), face, size);
-    Direction left = getLeft(face);
-    Direction up = face.getAxis() == Direction.Axis.Y ? Direction.NORTH : Direction.UP;
-    Direction forward = face.getOpposite();
-
-    for (int leftOffset = -size; leftOffset <= size; leftOffset++) {
-      for (int upOffset = -size; upOffset <= size; upOffset++) {
-        for (int depthOffset = 0; depthOffset <= deep; depthOffset++) {
-          BlockPos pos = center.relative(left, leftOffset)
-            .relative(up, upOffset)
-            .relative(forward, depthOffset);
-
-          assert minecraft.level != null;
-          BlockState state = minecraft.level.getBlockState(pos);
-          if (!state.isAir() && digger.isCorrectToolForDrops(stack, state)) {
-            PREVIEW_BLOCKS.add(pos.immutable());
-          }
-        }
-      }
-    }
-  }
-
-
-  private static BlockPos getCenter(BlockPos origin, Direction face, int size) {
-    boolean sideFace = face.getAxis() != Direction.Axis.Y;
-    return sideFace && size > 0 ? origin.above(size - 1) : origin;
-  }
-
-  private static Direction getLeft(Direction face) {
-    return switch (face) {
-      case NORTH, UP, DOWN -> Direction.WEST;
-      case SOUTH -> Direction.EAST;
-      case EAST -> Direction.NORTH;
-      case WEST -> Direction.SOUTH;
-    };
-  }
+  private static void updatePreview(Minecraft minecraft,ItemStack stack,ModAreaToolItem areaTool,DiggerItem digger,BlockHitResult hit){PREVIEW_BLOCKS.clear();assert minecraft.level!=null;for(BlockPos pos:ModAreaShape.get(hit.getBlockPos(),hit.getDirection(),areaTool.getSize(stack),areaTool.getDeep(stack))){BlockState state=minecraft.level.getBlockState(pos);if(!state.isAir()&&digger.isCorrectToolForDrops(stack,state))PREVIEW_BLOCKS.add(pos.immutable());}}
 
   private ModAreaPreview() {
   }

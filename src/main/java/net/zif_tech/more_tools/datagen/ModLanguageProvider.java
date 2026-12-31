@@ -84,7 +84,7 @@ public final class ModLanguageProvider extends LanguageProvider {
                 Map.entry("item.more_tools.netherite_omni_tool", "Netherite Omni Tool"),
                 Map.entry("item.more_tools.netherite_broadsword", "Netherite Broadsword"),
                 Map.entry("item.more_tools.netherite_dagger", "Netherite Dagger"),
-                Map.entry("item.more_tools.size", "Mining area: [%1$s×%1$s×%2$s]")
+                Map.entry("item.more_tools.area", "Area of effect: [%1$s×%2$s×%3$s]")
         );
     public static final Map<String, String> RU_RU = Map.ofEntries(
                 Map.entry("mod.more_tools.name", "More Tools"),
@@ -152,6 +152,6 @@ public final class ModLanguageProvider extends LanguageProvider {
                 Map.entry("item.more_tools.netherite_omni_tool", "Незеритовый универсальный инструмент"),
                 Map.entry("item.more_tools.netherite_broadsword", "Незеритовый палаш"),
                 Map.entry("item.more_tools.netherite_dagger", "Незеритовый кинжал"),
-                Map.entry("item.more_tools.size", "Область добычи: [%1$s×%1$s×%2$s]")
+                Map.entry("item.more_tools.area", "Область действия: [%1$s×%2$s×%3$s]")
         );
 }
