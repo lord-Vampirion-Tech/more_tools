@@ -64,7 +64,7 @@ public final class ModCustomItem {
         Direction face = pending.face();
 
         boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
-        // For side mining, keep the reference row one block above the lower edge.
+        // Shift the side-mining plane down by its radius minus one.
         BlockPos center = horizontalFace && size > 0
                 ? event.getPos().below(size - 1)
                 : event.getPos();
@@ -100,11 +100,11 @@ public final class ModCustomItem {
                 }
 
                 // Preserve the requested BFS order: left, up, right, down, then forward.
-                add(queue, visited, current.move(1, 0, 0), size, deep, horizontalFace);
-                add(queue, visited, current.move(0, 1, 0), size, deep, horizontalFace);
-                add(queue, visited, current.move(-1, 0, 0), size, deep, horizontalFace);
-                add(queue, visited, current.move(0, -1, 0), size, deep, horizontalFace);
-                add(queue, visited, current.move(0, 0, 1), size, deep, horizontalFace);
+                add(queue, visited, current.move(1, 0, 0), size, deep);
+                add(queue, visited, current.move(0, 1, 0), size, deep);
+                add(queue, visited, current.move(-1, 0, 0), size, deep);
+                add(queue, visited, current.move(0, -1, 0), size, deep);
+                add(queue, visited, current.move(0, 0, 1), size, deep);
             }
         } finally {
             BREAKING_AREA.remove();
@@ -122,12 +122,9 @@ public final class ModCustomItem {
     }
 
     private static void add(ArrayDeque<Offset> queue, Set<Offset> visited,
-                            Offset offset, int size, int deep, boolean horizontalFace) {
-        int minUp = horizontalFace && size > 0 ? -1 : -size;
-        int maxUp = horizontalFace && size > 0 ? size * 2 - 1 : size;
-
+                            Offset offset, int size, int deep) {
         if (Math.abs(offset.left()) <= size
-                && offset.up() >= minUp && offset.up() <= maxUp
+                && Math.abs(offset.up()) <= size
                 && offset.depth() >= 0
                 && offset.depth() <= deep
                 && visited.add(offset)) {
