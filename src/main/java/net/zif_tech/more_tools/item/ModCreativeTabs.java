@@ -1,7 +1,8 @@
 package net.zif_tech.more_tools.item;
 
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -9,9 +10,9 @@ import net.minecraft.world.item.ItemStack;
 
 public final class ModCreativeTabs {
     public static final CreativeModeTab MORE_TOOLS =
-            Registry.register(Registries.CREATIVE_MODE_TAB,
+            Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
                     ResourceLocation.fromNamespaceAndPath("more_tools", "more_tools_group"),
-                    CreativeModeTab.builder()
+                    FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup.more_tools.more_tools_group"))
                     .icon(() -> new ItemStack(ModItems.DIAMOND_HAMMER))
                     .displayItems((parameters, output) -> {
