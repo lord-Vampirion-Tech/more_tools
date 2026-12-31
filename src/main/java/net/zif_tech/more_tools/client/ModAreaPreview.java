@@ -24,7 +24,7 @@ public final class ModAreaPreview {
   private static final float FILL_ALPHA = 0.12F;
   private static final float OUTLINE_ALPHA = 0.95F;
   private static final float OUTLINE_WIDTH = 3.0F;
-  private static final float FADE_SPEED = 5.0F;
+  private static final float FADE_SPEED = 0.2F;
 
   private static float visibility;
   private static final List<BlockPos> PREVIEW_BLOCKS = new ArrayList<>();
@@ -46,17 +46,18 @@ public final class ModAreaPreview {
     BlockHitResult hit = minecraft.hitResult instanceof BlockHitResult blockHit
       && blockHit.getType() == HitResult.Type.BLOCK ? blockHit : null;
 
+    ModHammerItem hammer = stack.getItem() instanceof ModHammerItem item ? item : null;
     boolean shouldShow = !minecraft.options.hideGui
       && !minecraft.player.isShiftKeyDown()
-      && stack.getItem() instanceof ModHammerItem
-      && hit != null;
+      && hammer != null
+      && hit != null
+      && isValidTarget(minecraft, stack, hammer, hit);
 
     float target = shouldShow ? 1.0F : 0.0F;
     float step = Math.max(0.0F, event.getPartialTick().getRealtimeDeltaTicks()) * FADE_SPEED;
     visibility = approach(visibility, target, step);
 
     if (shouldShow) {
-      ModHammerItem hammer = (ModHammerItem) stack.getItem();
       updatePreview(minecraft, stack, hammer, hit);
     }
 
@@ -76,16 +77,16 @@ public final class ModAreaPreview {
       float outlineAlpha = OUTLINE_ALPHA * visibility;
       RenderSystem.lineWidth(OUTLINE_WIDTH);
 
-      for (BlockPos pos : PREVIEW_BLOCKS) {
-        AABB blockBounds = new AABB(pos);
+      AABB previewBounds = getPreviewBounds();
+      if (previewBounds != null) {
         DebugRenderer.renderFilledBox(
-          poseStack, buffers, blockBounds,
+          poseStack, buffers, previewBounds,
           1.0F, 1.0F, 1.0F, fillAlpha
         );
         LevelRenderer.renderLineBox(
           poseStack,
           buffers.getBuffer(RenderType.lines()),
-          blockBounds,
+          previewBounds,
           1.0F, 1.0F, 1.0F, outlineAlpha
         );
       }
@@ -95,6 +96,36 @@ public final class ModAreaPreview {
       RenderSystem.lineWidth(1.0F);
       poseStack.popPose();
     }
+  }
+
+  private static boolean isValidTarget(Minecraft minecraft, ItemStack stack,
+                                       ModHammerItem hammer, BlockHitResult hit) {
+    BlockState state = minecraft.level.getBlockState(hit.getBlockPos());
+    return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
+  }
+
+  private static AABB getPreviewBounds() {
+    if (PREVIEW_BLOCKS.isEmpty()) {
+      return null;
+    }
+
+    int minX = Integer.MAX_VALUE;
+    int minY = Integer.MAX_VALUE;
+    int minZ = Integer.MAX_VALUE;
+    int maxX = Integer.MIN_VALUE;
+    int maxY = Integer.MIN_VALUE;
+    int maxZ = Integer.MIN_VALUE;
+
+    for (BlockPos pos : PREVIEW_BLOCKS) {
+      minX = Math.min(minX, pos.getX());
+      minY = Math.min(minY, pos.getY());
+      minZ = Math.min(minZ, pos.getZ());
+      maxX = Math.max(maxX, pos.getX());
+      maxY = Math.max(maxY, pos.getY());
+      maxZ = Math.max(maxZ, pos.getZ());
+    }
+
+    return new AABB(minX, minY, minZ, maxX + 1.0, maxY + 1.0, maxZ + 1.0);
   }
 
   private static void updatePreview(Minecraft minecraft, ItemStack stack,
