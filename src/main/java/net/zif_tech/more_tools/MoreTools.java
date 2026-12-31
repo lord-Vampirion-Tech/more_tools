@@ -5,6 +5,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.zif_tech.more_tools.item.ModCreativeTabs;
 import net.zif_tech.more_tools.item.ModItems;
+import net.zif_tech.more_tools.util.ModComponents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,6 +17,7 @@ public final class MoreTools {
     public MoreTools(IEventBus modEventBus, ModContainer modContainer) {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModComponents.COMPONENTS.register(modEventBus);
         LOGGER.info("More Tools is loading.");
     }
 }
