@@ -11,14 +11,26 @@ A Minecraft mod adding an expanding collection of tools.
 
 ### Run the client
 
+Windows:
+```powershell
+.\gradlew.bat runClient
+```
+
+Linux/macOS:
 ```bash
-gradle runClient
+./gradlew runClient
 ```
 
 ### Build
 
+Windows:
+```powershell
+.\gradlew.bat build
+```
+
+Linux/macOS:
 ```bash
-gradle build
+./gradlew build
 ```
 
 The built JAR is placed in `build/libs/`.
