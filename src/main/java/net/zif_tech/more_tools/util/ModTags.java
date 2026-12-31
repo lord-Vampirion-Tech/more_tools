@@ -4,19 +4,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.zif_tech.more_tools.MoreTools;
 
 public class ModTags {
-
-  public static class Blocks {
-    public static final TagKey<Block> MULTI_TOOL_MINEABLE = createTag("multi_tool_mineable");
-//        public static final TagKey<Block> INCORRECT_FOR_COPPER_TOOL = createTag("incorrect_for_copper_tool");
-
-    private static TagKey<Block> createTag(String name) {
-      return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MoreTools.MOD_ID, name));
-    }
-  }
 
   public static class Items {
     public static final TagKey<Item> BIG_SHOVELS = createTag("big_shovels");

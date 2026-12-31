@@ -1,6 +1,8 @@
 {
   "advancements.more_tools.netherite_big_hoe.description": "Получи незеритовую большую мотыгу. Поле впечатлено. Наверное.",
   "advancements.more_tools.netherite_big_hoe.title": "Обычной было недостаточно?",
+  "advancements.more_tools.netherite_big_hoe_lvl_3.description": "Получи незеритовую большую мотыгу III. Даже урожай уже начинает за тебя переживать.",
+  "advancements.more_tools.netherite_big_hoe_lvl_3.title": "У тебя проблемы",
   "item.more_tools.area": "Область действия: [%1$s×%2$s×%3$s]",
   "item.more_tools.diamond_big_hoe": "Алмазная большая мотыга",
   "item.more_tools.diamond_big_hoe_lvl_2": "Алмазная большая мотыга II",
@@ -66,7 +68,5 @@
   "item.more_tools.stone_hammer": "Каменный молот",
   "item.more_tools.stone_omni_tool": "Каменный универсальный инструмент",
   "itemGroup.more_tools.more_tools_group": "Инструменты More Tools",
-  "mod.more_tools.name": "More Tools",
-  "advancements.more_tools.netherite_big_hoe_lvl_3.title": "У тебя проблемы",
-  "advancements.more_tools.netherite_big_hoe_lvl_3.description": "Получи незеритовую большую мотыгу III. Даже урожай уже начинает за тебя переживать."
+  "mod.more_tools.name": "More Tools"
 }
