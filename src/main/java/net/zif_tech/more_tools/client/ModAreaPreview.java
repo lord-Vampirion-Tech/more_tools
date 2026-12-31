@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,13 +19,17 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.zif_tech.more_tools.item.custom.ModHammerItem;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 public final class ModAreaPreview {
 
   private static final float FILL_ALPHA = 0.12F;
   private static final float OUTLINE_ALPHA = 0.95F;
   private static final float OUTLINE_WIDTH = 3.0F;
-  private static final float FADE_SPEED = 0.2F;
+  private static final float FADE_SPEED = 0.5F;
 
   private static float visibility;
   private static final List<BlockPos> PREVIEW_BLOCKS = new ArrayList<>();
@@ -86,19 +91,14 @@ public final class ModAreaPreview {
       float outlineAlpha = OUTLINE_ALPHA * visibility;
       RenderSystem.lineWidth(OUTLINE_WIDTH);
 
-      AABB previewBounds = getPreviewBounds();
-      if (previewBounds != null) {
+      for (BlockPos pos : PREVIEW_BLOCKS) {
         DebugRenderer.renderFilledBox(
-          poseStack, buffers, previewBounds,
+          poseStack, buffers,
+          new AABB(pos),
           1.0F, 1.0F, 1.0F, fillAlpha
         );
-        LevelRenderer.renderLineBox(
-          poseStack,
-          buffers.getBuffer(RenderType.lines()),
-          previewBounds,
-          1.0F, 1.0F, 1.0F, outlineAlpha
-        );
       }
+      renderOutline(poseStack, buffers.getBuffer(RenderType.lines()), outlineAlpha);
 
       buffers.endBatch();
     } finally {
@@ -113,28 +113,86 @@ public final class ModAreaPreview {
     return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
   }
 
-  private static AABB getPreviewBounds() {
-    if (PREVIEW_BLOCKS.isEmpty()) {
-      return null;
-    }
-
-    int minX = Integer.MAX_VALUE;
-    int minY = Integer.MAX_VALUE;
-    int minZ = Integer.MAX_VALUE;
-    int maxX = Integer.MIN_VALUE;
-    int maxY = Integer.MIN_VALUE;
-    int maxZ = Integer.MIN_VALUE;
+  private static void renderOutline(PoseStack poseStack, VertexConsumer consumer, float alpha) {
+    Set<BlockPos> blocks = new HashSet<>(PREVIEW_BLOCKS);
+    Map<Edge, Set<Direction>> edges = new HashMap<>();
 
     for (BlockPos pos : PREVIEW_BLOCKS) {
-      minX = Math.min(minX, pos.getX());
-      minY = Math.min(minY, pos.getY());
-      minZ = Math.min(minZ, pos.getZ());
-      maxX = Math.max(maxX, pos.getX());
-      maxY = Math.max(maxY, pos.getY());
-      maxZ = Math.max(maxZ, pos.getZ());
+      int x = pos.getX();
+      int y = pos.getY();
+      int z = pos.getZ();
+
+      for (Direction face : Direction.values()) {
+        if (blocks.contains(pos.relative(face))) {
+          continue;
+        }
+
+        Point[] corners = switch (face) {
+          case DOWN -> new Point[] {
+            new Point(x, y, z), new Point(x + 1, y, z),
+            new Point(x + 1, y, z + 1), new Point(x, y, z + 1)
+          };
+          case UP -> new Point[] {
+            new Point(x, y + 1, z), new Point(x + 1, y + 1, z),
+            new Point(x + 1, y + 1, z + 1), new Point(x, y + 1, z + 1)
+          };
+          case NORTH -> new Point[] {
+            new Point(x, y, z), new Point(x + 1, y, z),
+            new Point(x + 1, y + 1, z), new Point(x, y + 1, z)
+          };
+          case SOUTH -> new Point[] {
+            new Point(x, y, z + 1), new Point(x + 1, y, z + 1),
+            new Point(x + 1, y + 1, z + 1), new Point(x, y + 1, z + 1)
+          };
+          case WEST -> new Point[] {
+            new Point(x, y, z), new Point(x, y, z + 1),
+            new Point(x, y + 1, z + 1), new Point(x, y + 1, z)
+          };
+          case EAST -> new Point[] {
+            new Point(x + 1, y, z), new Point(x + 1, y, z + 1),
+            new Point(x + 1, y + 1, z + 1), new Point(x + 1, y + 1, z)
+          };
+        };
+
+        for (int i = 0; i < 4; i++) {
+          Edge edge = new Edge(corners[i], corners[(i + 1) % 4]);
+          edges.computeIfAbsent(edge, ignored -> new HashSet<>()).add(face);
+        }
+      }
     }
 
-    return new AABB(minX, minY, minZ, maxX + 1.0, maxY + 1.0, maxZ + 1.0);
+    PoseStack.Pose pose = poseStack.last();
+    int colorAlpha = Math.round(255.0F * alpha);
+    for (Map.Entry<Edge, Set<Direction>> entry : edges.entrySet()) {
+      // Coplanar face seams have only one normal and are intentionally hidden.
+      if (entry.getValue().size() < 2) {
+        continue;
+      }
+
+      Edge edge = entry.getKey();
+      consumer.addVertex(pose, edge.first.x, edge.first.y, edge.first.z)
+        .setColor(255, 255, 255, colorAlpha)
+        .setNormal(pose, 0.0F, 1.0F, 0.0F);
+      consumer.addVertex(pose, edge.second.x, edge.second.y, edge.second.z)
+        .setColor(255, 255, 255, colorAlpha)
+        .setNormal(pose, 0.0F, 1.0F, 0.0F);
+    }
+  }
+
+  private record Point(int x, int y, int z) implements Comparable<Point> {
+    @Override
+    public int compareTo(Point other) {
+      int result = Integer.compare(x, other.x);
+      if (result == 0) result = Integer.compare(y, other.y);
+      if (result == 0) result = Integer.compare(z, other.z);
+      return result;
+    }
+  }
+
+  private record Edge(Point first, Point second) {
+    private Edge(Point a, Point b) {
+      this(a.compareTo(b) <= 0 ? a : b, a.compareTo(b) <= 0 ? b : a);
+    }
   }
 
   private static void updatePreview(Minecraft minecraft, ItemStack stack,
