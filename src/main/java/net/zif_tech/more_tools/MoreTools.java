@@ -21,6 +21,7 @@ public final class MoreTools {
         ModCreativeTabs.TABS.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
 
+        NeoForge.EVENT_BUS.addListener(ModCustomItem::onLeftClickBlock);
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onBlockBreak);
 
         LOGGER.info("More Tools is loading.");
