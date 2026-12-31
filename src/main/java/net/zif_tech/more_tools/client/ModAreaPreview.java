@@ -109,6 +109,7 @@ public final class ModAreaPreview {
 
   private static boolean isValidTarget(Minecraft minecraft, ItemStack stack,
                                        ModHammerItem hammer, BlockHitResult hit) {
+    assert minecraft.level != null;
     BlockState state = minecraft.level.getBlockState(hit.getBlockPos());
     return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
   }
