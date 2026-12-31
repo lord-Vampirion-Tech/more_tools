@@ -1,4 +1,5 @@
 {
+  "item.more_tools.area": "Area of effect: [%1$s×%2$s×%3$s]",
   "item.more_tools.diamond_big_hoe": "Diamond Big Hoe",
   "item.more_tools.diamond_big_hoe_lvl_2": "Diamond Big Hoe II",
   "item.more_tools.diamond_big_hoe_lvl_3": "Diamond Big Hoe III",
@@ -55,7 +56,6 @@
   "item.more_tools.netherite_hammer_lvl_2": "Netherite Hammer II",
   "item.more_tools.netherite_hammer_lvl_3": "Netherite Hammer III",
   "item.more_tools.netherite_omni_tool": "Netherite Omni Tool",
-  "item.more_tools.size": "Mining area: [%1$s×%1$s×%2$s]",
   "item.more_tools.stone_big_hoe": "Stone Big Hoe",
   "item.more_tools.stone_big_shovel": "Stone Big Shovel",
   "item.more_tools.stone_broadsword": "Stone Broadsword",
