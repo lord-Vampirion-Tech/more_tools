@@ -7,6 +7,8 @@ import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -50,8 +52,8 @@ public final class ModAreaPreview {
 
     ModAreaToolItem areaTool = stack.getItem() instanceof ModAreaToolItem item ? item : null;
     DiggerItem digger = stack.getItem() instanceof DiggerItem item ? item : null;
-    boolean validTarget = areaTool != null && areaTool.shouldBreakArea() && digger != null && hit != null
-      && isValidTarget(minecraft, stack, digger, hit);
+    boolean validTarget = areaTool != null && hit != null
+      && isValidTarget(minecraft, stack, areaTool, digger, hit);
 
     boolean shouldShow = !minecraft.options.hideGui
       && !minecraft.player.isShiftKeyDown()
@@ -92,10 +94,31 @@ public final class ModAreaPreview {
   }
 
   private static boolean isValidTarget(Minecraft minecraft, ItemStack stack,
-                                       DiggerItem digger, BlockHitResult hit) {
+                                       ModAreaToolItem areaTool, DiggerItem digger,
+                                       BlockHitResult hit) {
+    return isPreviewBlockValid(minecraft, stack, areaTool, digger, hit);
+  }
+
+  private static boolean isPreviewBlockValid(Minecraft minecraft, ItemStack stack,
+                                             ModAreaToolItem areaTool, DiggerItem digger,
+                                             BlockHitResult hit) {
     assert minecraft.level != null;
     BlockState state = minecraft.level.getBlockState(hit.getBlockPos());
-    return !state.isAir() && digger.isCorrectToolForDrops(stack, state);
+    if (state.isAir()) {
+      return false;
+    }
+
+    boolean canBreak = areaTool.shouldBreakArea()
+      && digger != null
+      && digger.isCorrectToolForDrops(stack, state);
+    boolean canUse = areaTool.shouldUseArea()
+      && areaTool.canUseAreaOn(new UseOnContext(
+        minecraft.player,
+        InteractionHand.MAIN_HAND,
+        hit
+      ));
+
+    return canBreak || canUse;
   }
 
   private static void renderOutline(PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
@@ -202,7 +225,28 @@ public final class ModAreaPreview {
     }
   }
 
-  private static void updatePreview(Minecraft minecraft,ItemStack stack,ModAreaToolItem areaTool,DiggerItem digger,BlockHitResult hit){PREVIEW_BLOCKS.clear();assert minecraft.level!=null;for(BlockPos pos:ModAreaShape.get(hit.getBlockPos(),hit.getDirection(),areaTool.getSize(stack),areaTool.getDeep(stack))){BlockState state=minecraft.level.getBlockState(pos);if(!state.isAir()&&digger.isCorrectToolForDrops(stack,state))PREVIEW_BLOCKS.add(pos.immutable());}}
+  private static void updatePreview(Minecraft minecraft, ItemStack stack,
+                                     ModAreaToolItem areaTool, DiggerItem digger,
+                                     BlockHitResult hit) {
+    PREVIEW_BLOCKS.clear();
+    assert minecraft.level != null;
+
+    for (BlockPos pos : ModAreaShape.get(
+      hit.getBlockPos(), hit.getDirection(),
+      areaTool.getSize(stack), areaTool.getDeep(stack)
+    )) {
+      BlockHitResult areaHit = new BlockHitResult(
+        net.minecraft.world.phys.Vec3.atCenterOf(pos),
+        hit.getDirection(),
+        pos,
+        false
+      );
+
+      if (isPreviewBlockValid(minecraft, stack, areaTool, digger, areaHit)) {
+        PREVIEW_BLOCKS.add(pos.immutable());
+      }
+    }
+  }
 
   private ModAreaPreview() {
   }

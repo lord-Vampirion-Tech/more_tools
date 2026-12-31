@@ -63,6 +63,12 @@ public class ModHoeItem extends HoeItem implements ModAreaToolItem {
     }
 
     @Override
+    public boolean canUseAreaOn(UseOnContext context) {
+        var tillable = TILLABLES.get(context.getLevel().getBlockState(context.getClickedPos()).getBlock());
+        return tillable != null && tillable.getFirst().test(context);
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         return ModCustomItem.useArea(context, areaContext -> super.useOn(areaContext));
     }
