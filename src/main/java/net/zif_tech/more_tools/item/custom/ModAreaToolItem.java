@@ -1,6 +1,8 @@
 package net.zif_tech.more_tools.item.custom;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -22,6 +24,10 @@ public interface ModAreaToolItem {
 
     default boolean canUseAreaOn(UseOnContext context) {
         return false;
+    }
+
+    default List<BlockPos> getAreaPositions(BlockPos origin, Direction face, ItemStack stack) {
+        return ModAreaShape.get(origin, face, getSize(stack), getDeep(stack));
     }
 
     default void appendAreaTooltip(ItemStack stack, List<Component> tooltip) {

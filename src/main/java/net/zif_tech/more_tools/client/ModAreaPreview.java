@@ -231,9 +231,8 @@ public final class ModAreaPreview {
     PREVIEW_BLOCKS.clear();
     assert minecraft.level != null;
 
-    for (BlockPos pos : ModAreaShape.get(
-      hit.getBlockPos(), hit.getDirection(),
-      areaTool.getSize(stack), areaTool.getDeep(stack)
+    for (BlockPos pos : areaTool.getAreaPositions(
+      hit.getBlockPos(), hit.getDirection(), stack
     )) {
       BlockHitResult areaHit = new BlockHitResult(
         net.minecraft.world.phys.Vec3.atCenterOf(pos),
