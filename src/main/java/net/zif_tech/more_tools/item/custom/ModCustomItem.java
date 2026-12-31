@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -18,25 +19,18 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class ModCustomItem {
-
   private static final Map<UUID, PendingBreak> PENDING_BREAKS = new ConcurrentHashMap<>();
   private static final ThreadLocal<Boolean> BREAKING_AREA = ThreadLocal.withInitial(() -> false);
 
   public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-    if (event.getLevel().isClientSide()
-      || event.getHand() != InteractionHand.MAIN_HAND) {
-      return;
-    }
-
+    if (event.getLevel().isClientSide() || event.getHand() != InteractionHand.MAIN_HAND) return;
     UUID playerId = event.getEntity().getUUID();
-    if (event.getEntity().isShiftKeyDown()
-      || !(event.getEntity().getMainHandItem().getItem() instanceof ModHammerItem)) {
+    ItemStack stack = event.getEntity().getMainHandItem();
+    if (event.getEntity().isShiftKeyDown() || !(stack.getItem() instanceof ModAreaToolItem)) {
       PENDING_BREAKS.remove(playerId);
       return;
     }
-
-    PENDING_BREAKS.put(playerId,
-      new PendingBreak(event.getPos().immutable(), event.getFace()));
+    PENDING_BREAKS.put(playerId, new PendingBreak(event.getPos().immutable(), event.getFace()));
   }
 
   public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
@@ -44,78 +38,47 @@ public final class ModCustomItem {
   }
 
   public static void onBlockBreak(BlockEvent.BreakEvent event) {
-    if (BREAKING_AREA.get() || !(event.getPlayer() instanceof ServerPlayer player)) {
-      return;
-    }
-
+    if (BREAKING_AREA.get() || !(event.getPlayer() instanceof ServerPlayer player)) return;
     PendingBreak pending = PENDING_BREAKS.remove(player.getUUID());
     if (pending == null || player.isShiftKeyDown() || event.isCanceled()
-      || pending.face() == null || !pending.pos().equals(event.getPos())) {
-      return;
-    }
-
+      || pending.face() == null || !pending.pos().equals(event.getPos())) return;
     ItemStack initialStack = player.getMainHandItem();
-    if (!(initialStack.getItem() instanceof ModHammerItem hammer)) {
-      return;
-    }
-
-    // The primary block must be mineable by this hammer; otherwise do not
-    // trigger area mining (for example, gravel with a pickaxe).
+    if (!(initialStack.getItem() instanceof ModAreaToolItem areaTool)
+      || !(initialStack.getItem() instanceof DiggerItem digger)) return;
     BlockState initialState = player.level().getBlockState(event.getPos());
-    if (!hammer.isCorrectToolForDrops(initialStack, initialState)) {
-      return;
-    }
+    if (!digger.isCorrectToolForDrops(initialStack, initialState)) return;
 
-    int size = Math.max(0, hammer.getSize(initialStack));
-    int deep = Math.max(0, hammer.getDeep(initialStack));
+    int size = Math.max(0, areaTool.getSize(initialStack));
+    int deep = Math.max(0, areaTool.getDeep(initialStack));
     Direction face = pending.face();
-
     boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
-    // Shift the side-mining plane up by its radius minus one.
-    BlockPos center = horizontalFace && size > 0
-      ? event.getPos().above(size - 1)
-      : event.getPos();
-
+    BlockPos center = horizontalFace && size > 0 ? event.getPos().above(size - 1) : event.getPos();
     Direction left = getLeft(face);
     Direction up = horizontalFace ? Direction.UP : Direction.NORTH;
     Direction forward = face.getOpposite();
-
-    Offset start = horizontalFace && size > 0
-      ? new Offset(0, -(size - 1), 0)
-      : new Offset(0, 0, 0);
-
+    Offset start = horizontalFace && size > 0 ? new Offset(0, -(size - 1), 0) : new Offset(0, 0, 0);
     ArrayDeque<Offset> queue = new ArrayDeque<>();
     Set<Offset> visited = new HashSet<>();
     queue.addLast(start);
     visited.add(start);
-
     BREAKING_AREA.set(true);
     try {
       while (!queue.isEmpty()) {
         ItemStack stack = player.getMainHandItem();
-        if (stack.isEmpty() || stack.getItem() != hammer) {
-          break;
-        }
-
+        if (stack.isEmpty() || stack.getItem() != initialStack.getItem()) break;
         Offset current = queue.removeFirst();
         if (!current.equals(start)) {
-          BlockPos target = center.relative(left, current.left())
-            .relative(up, current.up())
+          BlockPos target = center.relative(left, current.left()).relative(up, current.up())
             .relative(forward, current.depth());
-
-          destroyBlock(player, hammer, stack, target);
+          destroyBlock(player, digger, stack, target);
         }
-
-        // Preserve the requested BFS order: left, up, right, down, then forward.
         add(queue, visited, current.move(1, 0, 0), size, deep);
         add(queue, visited, current.move(0, 1, 0), size, deep);
         add(queue, visited, current.move(-1, 0, 0), size, deep);
         add(queue, visited, current.move(0, -1, 0), size, deep);
         add(queue, visited, current.move(0, 0, 1), size, deep);
       }
-    } finally {
-      BREAKING_AREA.remove();
-    }
+    } finally { BREAKING_AREA.remove(); }
   }
 
   private static Direction getLeft(Direction face) {
@@ -126,35 +89,19 @@ public final class ModCustomItem {
       case WEST -> Direction.SOUTH;
     };
   }
-
-  private static void add(ArrayDeque<Offset> queue, Set<Offset> visited,
-                          Offset offset, int size, int deep) {
-    if (Math.abs(offset.left()) <= size
-      && Math.abs(offset.up()) <= size
-      && offset.depth() >= 0
-      && offset.depth() <= deep
-      && visited.add(offset)) {
-      queue.addLast(offset);
-    }
+  private static void add(ArrayDeque<Offset> queue, Set<Offset> visited, Offset offset, int size, int deep) {
+    if (Math.abs(offset.left()) <= size && Math.abs(offset.up()) <= size
+      && offset.depth() >= 0 && offset.depth() <= deep && visited.add(offset)) queue.addLast(offset);
   }
-
-  private static void destroyBlock(ServerPlayer player, ModHammerItem hammer,
-                                   ItemStack stack, BlockPos pos) {
+  private static void destroyBlock(ServerPlayer player, DiggerItem tool, ItemStack stack, BlockPos pos) {
     BlockState state = player.level().getBlockState(pos);
-    if (!state.isAir() && hammer.isCorrectToolForDrops(stack, state)) {
-      player.gameMode.destroyBlock(pos);
-    }
+    if (!state.isAir() && tool.isCorrectToolForDrops(stack, state)) player.gameMode.destroyBlock(pos);
   }
-
-  private record PendingBreak(BlockPos pos, Direction face) {
-  }
-
+  private record PendingBreak(BlockPos pos, Direction face) {}
   private record Offset(int left, int up, int depth) {
     private Offset move(int left, int up, int depth) {
       return new Offset(this.left + left, this.up + up, this.depth + depth);
     }
   }
-
-  private ModCustomItem() {
-  }
+  private ModCustomItem() {}
 }

@@ -13,7 +13,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.zif_tech.more_tools.item.custom.ModHammerItem;
+import net.minecraft.world.item.DiggerItem;
+import net.zif_tech.more_tools.item.custom.ModAreaToolItem;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,9 +47,10 @@ public final class ModAreaPreview {
     BlockHitResult hit = minecraft.hitResult instanceof BlockHitResult blockHit
       && blockHit.getType() == HitResult.Type.BLOCK ? blockHit : null;
 
-    ModHammerItem hammer = stack.getItem() instanceof ModHammerItem item ? item : null;
-    boolean validTarget = hammer != null && hit != null
-      && isValidTarget(minecraft, stack, hammer, hit);
+    ModAreaToolItem areaTool = stack.getItem() instanceof ModAreaToolItem item ? item : null;
+    DiggerItem digger = stack.getItem() instanceof DiggerItem item ? item : null;
+    boolean validTarget = areaTool != null && digger != null && hit != null
+      && isValidTarget(minecraft, stack, digger, hit);
 
     boolean shouldShow = !minecraft.options.hideGui
       && !minecraft.player.isShiftKeyDown()
@@ -59,7 +61,7 @@ public final class ModAreaPreview {
       return;
     }
 
-    updatePreview(minecraft, stack, hammer, hit);
+    updatePreview(minecraft, stack, areaTool, digger, hit);
     if (PREVIEW_BLOCKS.isEmpty()) {
       return;
     }
@@ -89,10 +91,10 @@ public final class ModAreaPreview {
   }
 
   private static boolean isValidTarget(Minecraft minecraft, ItemStack stack,
-                                       ModHammerItem hammer, BlockHitResult hit) {
+                                       DiggerItem digger, BlockHitResult hit) {
     assert minecraft.level != null;
     BlockState state = minecraft.level.getBlockState(hit.getBlockPos());
-    return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
+    return !state.isAir() && digger.isCorrectToolForDrops(stack, state);
   }
 
   private static void renderOutline(PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
@@ -200,11 +202,11 @@ public final class ModAreaPreview {
   }
 
   private static void updatePreview(Minecraft minecraft, ItemStack stack,
-                                    ModHammerItem hammer, BlockHitResult hit) {
+                                    ModAreaToolItem areaTool, DiggerItem digger, BlockHitResult hit) {
     PREVIEW_BLOCKS.clear();
 
-    int size = Math.max(0, hammer.getSize(stack));
-    int deep = Math.max(0, hammer.getDeep(stack));
+    int size = Math.max(0, areaTool.getSize(stack));
+    int deep = Math.max(0, areaTool.getDeep(stack));
     Direction face = hit.getDirection();
     BlockPos center = getCenter(hit.getBlockPos(), face, size);
     Direction left = getLeft(face);
@@ -220,7 +222,7 @@ public final class ModAreaPreview {
 
           assert minecraft.level != null;
           BlockState state = minecraft.level.getBlockState(pos);
-          if (!state.isAir() && hammer.isCorrectToolForDrops(stack, state)) {
+          if (!state.isAir() && digger.isCorrectToolForDrops(stack, state)) {
             PREVIEW_BLOCKS.add(pos.immutable());
           }
         }

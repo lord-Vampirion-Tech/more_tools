@@ -12,7 +12,7 @@ import net.zif_tech.more_tools.util.ModComponents;
 
 import java.util.List;
 
-public class ModHammerItem extends PickaxeItem {
+public class ModHammerItem extends PickaxeItem implements ModAreaToolItem {
 
   public ModHammerItem(
     Tier tier,
