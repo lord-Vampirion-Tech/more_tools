@@ -64,8 +64,9 @@ public final class ModCustomItem {
         Direction face = pending.face();
 
         boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
+        // For side mining, keep the reference row one block above the lower edge.
         BlockPos center = horizontalFace && size > 0
-                ? event.getPos().above()
+                ? event.getPos().below(size - 1)
                 : event.getPos();
 
         Direction left = getLeft(face);
@@ -73,7 +74,7 @@ public final class ModCustomItem {
         Direction forward = face.getOpposite();
 
         Offset start = horizontalFace && size > 0
-                ? new Offset(0, -1, 0)
+                ? new Offset(0, size - 1, 0)
                 : new Offset(0, 0, 0);
 
         ArrayDeque<Offset> queue = new ArrayDeque<>();
@@ -99,11 +100,11 @@ public final class ModCustomItem {
                 }
 
                 // Preserve the requested BFS order: left, up, right, down, then forward.
-                add(queue, visited, current.move(1, 0, 0), size, deep);
-                add(queue, visited, current.move(0, 1, 0), size, deep);
-                add(queue, visited, current.move(-1, 0, 0), size, deep);
-                add(queue, visited, current.move(0, -1, 0), size, deep);
-                add(queue, visited, current.move(0, 0, 1), size, deep);
+                add(queue, visited, current.move(1, 0, 0), size, deep, horizontalFace);
+                add(queue, visited, current.move(0, 1, 0), size, deep, horizontalFace);
+                add(queue, visited, current.move(-1, 0, 0), size, deep, horizontalFace);
+                add(queue, visited, current.move(0, -1, 0), size, deep, horizontalFace);
+                add(queue, visited, current.move(0, 0, 1), size, deep, horizontalFace);
             }
         } finally {
             BREAKING_AREA.remove();
@@ -121,9 +122,12 @@ public final class ModCustomItem {
     }
 
     private static void add(ArrayDeque<Offset> queue, Set<Offset> visited,
-                            Offset offset, int size, int deep) {
+                            Offset offset, int size, int deep, boolean horizontalFace) {
+        int minUp = horizontalFace && size > 0 ? -1 : -size;
+        int maxUp = horizontalFace && size > 0 ? size * 2 - 1 : size;
+
         if (Math.abs(offset.left()) <= size
-                && Math.abs(offset.up()) <= size
+                && offset.up() >= minUp && offset.up() <= maxUp
                 && offset.depth() >= 0
                 && offset.depth() <= deep
                 && visited.add(offset)) {
