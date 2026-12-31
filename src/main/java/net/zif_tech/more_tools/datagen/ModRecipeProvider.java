@@ -31,12 +31,7 @@ public final class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider registryLookup, RecipeOutput exporter) {
-        return new RecipeProvider(registryLookup, exporter) {
-            @Override
-            public void buildRecipes() {
-        RecipeOutput output = exporter;
-        Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
+    public void generate(RecipeOutput output) {Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
 
         // Netherite smithing upgrades.
         smithing(output, ModItems.DIAMOND_BIG_SHOVEL, Items.NETHERITE_BLOCK, ModItems.NETHERITE_BIG_SHOVEL);
@@ -123,8 +118,7 @@ public final class ModRecipeProvider extends FabricRecipeProvider {
         bigTool(output, ModItems.DIAMOND_BIG_HOE_LVL_2, ModItems.DIAMOND_BIG_HOE, Ingredient.of(Items.DIAMOND_BLOCK));
         bigTool(output, ModItems.DIAMOND_BIG_HOE_LVL_3, ModItems.DIAMOND_BIG_HOE_LVL_2, Ingredient.of(Items.DIAMOND_BLOCK));
     
-            }
-        };
+            
     }
 
     private void bigTool(RecipeOutput output, ItemLike result, ItemLike tool, Ingredient material) {
