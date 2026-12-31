@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -27,8 +28,19 @@ public final class ModCustomItem {
             return;
         }
 
-        PENDING_BREAKS.put(event.getEntity().getUUID(),
+        UUID playerId = event.getEntity().getUUID();
+        if (event.getEntity().isShiftKeyDown()
+                || !(event.getEntity().getMainHandItem().getItem() instanceof ModHammerItem)) {
+            PENDING_BREAKS.remove(playerId);
+            return;
+        }
+
+        PENDING_BREAKS.put(playerId,
                 new PendingBreak(event.getPos().immutable(), event.getFace()));
+    }
+
+    public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        PENDING_BREAKS.remove(event.getEntity().getUUID());
     }
 
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
