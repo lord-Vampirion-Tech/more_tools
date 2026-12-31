@@ -64,9 +64,9 @@ public final class ModCustomItem {
     Direction face = pending.face();
 
     boolean horizontalFace = face.getAxis() != Direction.Axis.Y;
-    // Shift the side-mining plane down by its radius minus one.
+    // Shift the side-mining plane up by its radius minus one.
     BlockPos center = horizontalFace && size > 0
-      ? event.getPos().below(size - 1)
+      ? event.getPos().above(size - 1)
       : event.getPos();
 
     Direction left = getLeft(face);
@@ -74,7 +74,7 @@ public final class ModCustomItem {
     Direction forward = face.getOpposite();
 
     Offset start = horizontalFace && size > 0
-      ? new Offset(0, size - 1, 0)
+      ? new Offset(0, -(size - 1), 0)
       : new Offset(0, 0, 0);
 
     ArrayDeque<Offset> queue = new ArrayDeque<>();
