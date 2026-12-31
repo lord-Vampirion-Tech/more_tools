@@ -13,17 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.zif_tech.more_tools.MoreTools;
 import net.zif_tech.more_tools.item.custom.ModHammerItem;
 
 import java.util.ArrayList;
 import java.util.List;
-
-@EventBusSubscriber(modid = MoreTools.MOD_ID, value = Dist.CLIENT)
 public final class ModAreaPreview {
 
   private static final float FILL_ALPHA = 0.12F;
@@ -57,7 +52,7 @@ public final class ModAreaPreview {
       && hit != null;
 
     float target = shouldShow ? 1.0F : 0.0F;
-    float step = Math.max(0.0F, minecraft.getDeltaFrameTime()) * FADE_SPEED;
+    float step = Math.max(0.0F, event.getPartialTick().getRealtimeDeltaTicks()) * FADE_SPEED;
     visibility = approach(visibility, target, step);
 
     if (shouldShow) {
