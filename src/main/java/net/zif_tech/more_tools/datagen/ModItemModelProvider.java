@@ -8,18 +8,18 @@ import net.zif_tech.more_tools.MoreTools;
 import net.zif_tech.more_tools.item.ModItems;
 
 public final class ModItemModelProvider extends ItemModelProvider {
-    public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
-        super(output, MoreTools.MOD_ID, existingFileHelper);
-    }
+  public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
+    super(output, MoreTools.MOD_ID, existingFileHelper);
+  }
 
-    @Override
-    protected void registerModels() {
-        ModItems.ITEMS.getEntries().forEach(item -> {
-            String path = item.getId().getPath();
-            String material = path.substring(0, path.indexOf('_'));
-            withExistingParent(path, mcLoc("item/handheld"))
-                    .texture("layer0", ResourceLocation.fromNamespaceAndPath(
-                            MoreTools.MOD_ID, "item/" + material + "/" + path));
-        });
-    }
+  @Override
+  protected void registerModels() {
+    ModItems.ITEMS.getEntries().forEach(item -> {
+      String path = item.getId().getPath();
+      String material = path.substring(0, path.indexOf('_'));
+      withExistingParent(path, mcLoc("item/handheld"))
+        .texture("layer0", ResourceLocation.fromNamespaceAndPath(
+          MoreTools.MOD_ID, "item/" + material + "/" + path));
+    });
+  }
 }
