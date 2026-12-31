@@ -12,6 +12,7 @@ import net.zif_tech.more_tools.item.custom.ModBigOmniToolItem;
 import net.zif_tech.more_tools.item.custom.ModCleaverItem;
 import net.zif_tech.more_tools.item.custom.ModHoeItem;
 import net.zif_tech.more_tools.item.custom.ModShovelItem;
+import net.zif_tech.more_tools.item.custom.ModSwordItem;
 
 import static net.zif_tech.more_tools.util.ModToolMaterials.CUSTOM;
 
@@ -35,8 +36,10 @@ public final class ModItems {
   public static final DeferredItem<ModOmniToolItem> STONE_OMNI_TOOL = ITEMS.register("stone_omni_tool", () -> new ModOmniToolItem(
     materialTool(Tiers.STONE, 3.5f, 1f), 5f, -2.8f));
 
-  public static final DeferredItem<Item> STONE_BROADSWORD = ITEMS.register("stone_broadsword", () -> new Item(new Item.Properties()));
-  public static final DeferredItem<Item> STONE_DAGGER = ITEMS.register("stone_dagger", () -> new Item(new Item.Properties()));
+  public static final DeferredItem<ModSwordItem> STONE_BROADSWORD = ITEMS.register("stone_broadsword", () -> new ModSwordItem(
+    materialTool(Tiers.STONE, 2f, 0f), 8, -3.5f));
+  public static final DeferredItem<ModSwordItem> STONE_DAGGER = ITEMS.register("stone_dagger", () -> new ModSwordItem(
+    materialTool(Tiers.STONE, 0.5f, 0f), 0, -1.5f));
 
   // IRON TOOLS
   public static final DeferredItem<ModShovelItem> IRON_BIG_SHOVEL = ITEMS.register("iron_big_shovel", () -> new ModShovelItem(
@@ -62,8 +65,10 @@ public final class ModItems {
   public static final DeferredItem<ModOmniToolItem> IRON_OMNI_TOOL = ITEMS.register("iron_omni_tool", () -> new ModOmniToolItem(
     materialTool(Tiers.IRON, 3.5f, 1f), 5f, -2f));
 
-  public static final DeferredItem<Item> IRON_BROADSWORD = ITEMS.register("iron_broadsword", () -> new Item(new Item.Properties()));
-  public static final DeferredItem<Item> IRON_DAGGER = ITEMS.register("iron_dagger", () -> new Item(new Item.Properties()));
+  public static final DeferredItem<ModSwordItem> IRON_BROADSWORD = ITEMS.register("iron_broadsword", () -> new ModSwordItem(
+    materialTool(Tiers.IRON, 2f, 0f), 8, -3.5f));
+  public static final DeferredItem<ModSwordItem> IRON_DAGGER = ITEMS.register("iron_dagger", () -> new ModSwordItem(
+    materialTool(Tiers.IRON, 0.5f, 0f), 0, -1.5f));
 
   // GOLDEN TOOLS
   public static final DeferredItem<ModShovelItem> GOLDEN_BIG_SHOVEL = ITEMS.register("golden_big_shovel", () -> new ModShovelItem(
@@ -89,8 +94,10 @@ public final class ModItems {
   public static final DeferredItem<ModOmniToolItem> GOLDEN_OMNI_TOOL = ITEMS.register("golden_omni_tool", () -> new ModOmniToolItem(
     materialTool(Tiers.GOLD, 2f, 2f), 5f, -2f));
 
-  public static final DeferredItem<Item> GOLDEN_BROADSWORD = ITEMS.register("golden_broadsword", () -> new Item(new Item.Properties()));
-  public static final DeferredItem<Item> GOLDEN_DAGGER = ITEMS.register("golden_dagger", () -> new Item(new Item.Properties()));
+  public static final DeferredItem<ModSwordItem> GOLDEN_BROADSWORD = ITEMS.register("golden_broadsword", () -> new ModSwordItem(
+    materialTool(Tiers.GOLD, 2f, 0f), 8, -3.5f));
+  public static final DeferredItem<ModSwordItem> GOLDEN_DAGGER = ITEMS.register("golden_dagger", () -> new ModSwordItem(
+    materialTool(Tiers.GOLD, 0.5f, 0f), 0, -1.5f));
 
   // DIAMOND TOOLS
   public static final DeferredItem<ModShovelItem> DIAMOND_BIG_SHOVEL = ITEMS.register("diamond_big_shovel", () -> new ModShovelItem(
@@ -125,8 +132,10 @@ public final class ModItems {
   public static final DeferredItem<ModOmniToolItem> DIAMOND_OMNI_TOOL = ITEMS.register("diamond_omni_tool", () -> new ModOmniToolItem(
     materialTool(Tiers.DIAMOND, 3.5f, 1f), 5f, -2f));
 
-  public static final DeferredItem<Item> DIAMOND_BROADSWORD = ITEMS.register("diamond_broadsword", () -> new Item(new Item.Properties()));
-  public static final DeferredItem<Item> DIAMOND_DAGGER = ITEMS.register("diamond_dagger", () -> new Item(new Item.Properties()));
+  public static final DeferredItem<ModSwordItem> DIAMOND_BROADSWORD = ITEMS.register("diamond_broadsword", () -> new ModSwordItem(
+    materialTool(Tiers.DIAMOND, 2f, 0f), 8, -3.5f));
+  public static final DeferredItem<ModSwordItem> DIAMOND_DAGGER = ITEMS.register("diamond_dagger", () -> new ModSwordItem(
+    materialTool(Tiers.DIAMOND, 0.5f, 0f), 0, -1.5f));
 
   // NETHERITE TOOLS
   public static final DeferredItem<ModShovelItem> NETHERITE_BIG_SHOVEL = ITEMS.register("netherite_big_shovel", () -> new ModShovelItem(
@@ -161,8 +170,10 @@ public final class ModItems {
   public static final DeferredItem<ModOmniToolItem> NETHERITE_OMNI_TOOL = ITEMS.register("netherite_omni_tool", () -> new ModOmniToolItem(
     materialTool(Tiers.NETHERITE, 3.5f, 1f), 5f, -2f));
 
-  public static final DeferredItem<Item> NETHERITE_BROADSWORD = ITEMS.register("netherite_broadsword", () -> new Item(new Item.Properties()));
-  public static final DeferredItem<Item> NETHERITE_DAGGER = ITEMS.register("netherite_dagger", () -> new Item(new Item.Properties()));
+  public static final DeferredItem<ModSwordItem> NETHERITE_BROADSWORD = ITEMS.register("netherite_broadsword", () -> new ModSwordItem(
+    materialTool(Tiers.NETHERITE, 2f, 0f), 8, -3.5f));
+  public static final DeferredItem<ModSwordItem> NETHERITE_DAGGER = ITEMS.register("netherite_dagger", () -> new ModSwordItem(
+    materialTool(Tiers.NETHERITE, 0.5f, 0f), 0, -1.5f));
 
   private ModItems() {
   }
