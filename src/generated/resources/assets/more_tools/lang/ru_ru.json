@@ -55,7 +55,7 @@
   "item.more_tools.netherite_hammer_lvl_2": "Незеритовый молот II",
   "item.more_tools.netherite_hammer_lvl_3": "Незеритовый молот III",
   "item.more_tools.netherite_omni_tool": "Незеритовый универсальный инструмент",
-  "item.more_tools.size": "Область добычи: %1$s × %1$s × %2$s",
+  "item.more_tools.size": "Область добычи: [%1$s×%1$s×%2$s]",
   "item.more_tools.stone_big_hoe": "Каменная большая мотыга",
   "item.more_tools.stone_big_shovel": "Каменная большая лопата",
   "item.more_tools.stone_broadsword": "Каменный палаш",
