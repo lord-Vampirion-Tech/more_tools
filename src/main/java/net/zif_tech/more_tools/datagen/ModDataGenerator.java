@@ -1,6 +1,9 @@
 package net.zif_tech.more_tools.datagen;
 
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import java.util.concurrent.CompletableFuture;
 
 public final class ModDataGenerator {
     public static void gatherData(GatherDataEvent event) {
@@ -14,6 +17,10 @@ public final class ModDataGenerator {
                 new ModLanguageProvider(output, "en_us", ModLanguageProvider.EN_US));
         generator.addProvider(event.includeClient(),
                 new ModLanguageProvider(output, "ru_ru", ModLanguageProvider.RU_RU));
+
+        generator.addProvider(event.includeServer(),
+                new ModItemTagProvider(output, event.getLookupProvider(),
+                        CompletableFuture.completedFuture(null), existingFileHelper));
     }
 
     private ModDataGenerator() {
