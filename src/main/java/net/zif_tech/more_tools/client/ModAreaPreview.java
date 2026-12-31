@@ -191,8 +191,12 @@ public final class ModAreaPreview {
   }
 
   private record Edge(Point first, Point second) {
-    private Edge(Point a, Point b) {
-      this(a.compareTo(b) <= 0 ? a : b, a.compareTo(b) <= 0 ? b : a);
+    private Edge {
+      if (first.compareTo(second) > 0) {
+        Point temp = first;
+        first = second;
+        second = temp;
+      }
     }
   }
 
