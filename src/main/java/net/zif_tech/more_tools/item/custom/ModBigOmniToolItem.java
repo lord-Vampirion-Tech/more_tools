@@ -1,21 +1,35 @@
 package net.zif_tech.more_tools.item.custom;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.TooltipFlag;
 import net.zif_tech.more_tools.util.ModComponents;
 
+import java.util.List;
+
 public class ModBigOmniToolItem extends ModOmniToolItem implements ModAreaToolItem {
+    private final int size;
+    private final int deep;
+
     public ModBigOmniToolItem(Tier tier, float attackDamage, float attackSpeed, int size, int deep) {
-        super(tier, attackDamage, attackSpeed);
-        // Area dimensions are stored as item components on the item definition.
+        super(tier, attackDamage, attackSpeed,
+            new Item.Properties()
+                .component(ModComponents.SIZE.get(), size)
+                .component(ModComponents.DEEP.get(), deep)
+                .attributes(net.minecraft.world.item.DiggerItem.createAttributes(tier, attackDamage, attackSpeed)));
         this.size = size;
         this.deep = deep;
     }
 
-    private final int size;
-    private final int deep;
-
     @Override public int getSize(ItemStack stack) { return stack.getOrDefault(ModComponents.SIZE.get(), size); }
     @Override public int getDeep(ItemStack stack) { return stack.getOrDefault(ModComponents.DEEP.get(), deep); }
     @Override public boolean shouldBreakArea() { return true; }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        appendAreaTooltip(stack, tooltip);
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
 }
