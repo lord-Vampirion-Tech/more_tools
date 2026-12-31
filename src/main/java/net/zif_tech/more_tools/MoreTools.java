@@ -2,8 +2,6 @@ package net.zif_tech.more_tools;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.DistExecutor;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.zif_tech.more_tools.client.ModAreaPreview;
@@ -20,7 +18,7 @@ public final class MoreTools {
     public static final String MOD_ID = "more_tools";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public MoreTools(IEventBus modEventBus, ModContainer modContainer) {
+    public MoreTools(IEventBus modEventBus) {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);

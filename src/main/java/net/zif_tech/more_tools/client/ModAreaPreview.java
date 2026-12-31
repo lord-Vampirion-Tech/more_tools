@@ -3,9 +3,9 @@ package net.zif_tech.more_tools.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.DebugRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
@@ -65,9 +65,6 @@ public final class ModAreaPreview {
     }
 
     PoseStack poseStack = event.getPoseStack();
-    if (poseStack == null) {
-      return;
-    }
 
     var camera = event.getCamera().getPosition();
     poseStack.pushPose();
@@ -119,6 +116,7 @@ public final class ModAreaPreview {
             .relative(up, upOffset)
             .relative(forward, depthOffset);
 
+          assert minecraft.level != null;
           BlockState state = minecraft.level.getBlockState(pos);
           if (!state.isAir() && hammer.isCorrectToolForDrops(stack, state)) {
             PREVIEW_BLOCKS.add(pos.immutable());
