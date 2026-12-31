@@ -28,10 +28,8 @@ public final class ModAreaPreview {
 
   private static final float FILL_ALPHA = 0.12F;
   private static final float OUTLINE_ALPHA = 0.95F;
-  private static final float OUTLINE_WIDTH = 3.0F;
-  private static final float FADE_SPEED = 0.5F;
+  private static final float OUTLINE_WIDTH = 5.0F;
 
-  private static float visibility;
   private static final List<BlockPos> PREVIEW_BLOCKS = new ArrayList<>();
 
   @SubscribeEvent
@@ -42,7 +40,6 @@ public final class ModAreaPreview {
 
     Minecraft minecraft = Minecraft.getInstance();
     if (minecraft.level == null || minecraft.player == null) {
-      visibility = 0.0F;
       PREVIEW_BLOCKS.clear();
       return;
     }
@@ -55,27 +52,17 @@ public final class ModAreaPreview {
     boolean validTarget = hammer != null && hit != null
       && isValidTarget(minecraft, stack, hammer, hit);
 
-    // Never leave a stale preview visible while aiming at a block the hammer
-    // cannot mine. Other hide conditions still use the fade-out animation.
-    if (hit != null && hammer != null && !validTarget) {
-      visibility = 0.0F;
-      PREVIEW_BLOCKS.clear();
-      return;
-    }
-
     boolean shouldShow = !minecraft.options.hideGui
       && !minecraft.player.isShiftKeyDown()
       && validTarget;
 
-    float target = shouldShow ? 1.0F : 0.0F;
-    float step = Math.max(0.0F, event.getPartialTick().getRealtimeDeltaTicks()) * FADE_SPEED;
-    visibility = approach(visibility, target, step);
-
-    if (shouldShow) {
-      updatePreview(minecraft, stack, hammer, hit);
+    if (!shouldShow) {
+      PREVIEW_BLOCKS.clear();
+      return;
     }
 
-    if (visibility <= 0.001F || PREVIEW_BLOCKS.isEmpty()) {
+    updatePreview(minecraft, stack, hammer, hit);
+    if (PREVIEW_BLOCKS.isEmpty()) {
       return;
     }
 
@@ -87,8 +74,8 @@ public final class ModAreaPreview {
 
     var buffers = minecraft.renderBuffers().bufferSource();
     try {
-      float fillAlpha = FILL_ALPHA * visibility;
-      float outlineAlpha = OUTLINE_ALPHA * visibility;
+      float fillAlpha = FILL_ALPHA;
+      float outlineAlpha = OUTLINE_ALPHA;
       RenderSystem.lineWidth(OUTLINE_WIDTH);
 
       for (BlockPos pos : PREVIEW_BLOCKS) {
@@ -229,12 +216,6 @@ public final class ModAreaPreview {
     }
   }
 
-  private static float approach(float value, float target, float amount) {
-    if (value < target) {
-      return Math.min(target, value + amount);
-    }
-    return Math.max(target, value - amount);
-  }
 
   private static BlockPos getCenter(BlockPos origin, Direction face, int size) {
     boolean sideFace = face.getAxis() != Direction.Axis.Y;
