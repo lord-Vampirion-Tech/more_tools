@@ -21,6 +21,8 @@ public final class ModDataGenerator {
         generator.addProvider(event.includeServer(),
                 new ModItemTagProvider(output, event.getLookupProvider(),
                         CompletableFuture.completedFuture(null), existingFileHelper));
+        generator.addProvider(event.includeServer(),
+                new ModRecipeProvider(output, event.getLookupProvider()));
     }
 
     private ModDataGenerator() {
