@@ -6,6 +6,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.zif_tech.more_tools.item.ModCreativeTabs;
 import net.zif_tech.more_tools.item.ModItems;
+import net.zif_tech.more_tools.datagen.ModDataGenerator;
 import net.zif_tech.more_tools.item.custom.ModCustomItem;
 import net.zif_tech.more_tools.util.ModComponents;
 import org.slf4j.Logger;
@@ -20,6 +21,7 @@ public final class MoreTools {
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
+        modEventBus.addListener(ModDataGenerator::gatherData);
 
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onLeftClickBlock);
         NeoForge.EVENT_BUS.addListener(ModCustomItem::onPlayerLogout);
