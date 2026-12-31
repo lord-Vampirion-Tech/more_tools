@@ -2,7 +2,7 @@ package net.zif_tech.more_tools.item;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
@@ -18,7 +18,7 @@ import static net.zif_tech.more_tools.util.ModToolMaterials.CUSTOM;
 
 public final class ModItems {
   private static <T extends Item> T register(String name, T item) {
-    return Registry.register(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("more_tools", name), item);
+    return Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath("more_tools", name), item);
   }
 
   private static Tier materialTool(Tier tier, float durability, float miningSpeed) {
