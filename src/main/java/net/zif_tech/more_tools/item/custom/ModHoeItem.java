@@ -26,19 +26,19 @@ import java.util.List;
 public class ModHoeItem extends HoeItem implements ModAreaToolItem {
     public ModHoeItem(Tier tier, float attackDamage, float attackSpeed, int size, int deep) {
         super(tier, new Item.Properties()
-            .component(ModComponents.SIZE.get(), size)
-            .component(ModComponents.DEEP.get(), deep)
+            .component(ModComponents.SIZE, size)
+            .component(ModComponents.DEEP, deep)
             .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed)));
     }
 
     @Override
     public int getSize(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.SIZE.get(), 0);
+        return stack.getOrDefault(ModComponents.SIZE, 0);
     }
 
     @Override
     public int getDeep(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.DEEP.get(), 0);
+        return stack.getOrDefault(ModComponents.DEEP, 0);
     }
 
     @Override
@@ -75,7 +75,6 @@ public class ModHoeItem extends HoeItem implements ModAreaToolItem {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Player player = context.getPlayer();
         BlockState clickedState = context.getLevel().getBlockState(context.getClickedPos());
 
         // Clicking a crop selects harvest mode for the whole area.
@@ -95,7 +94,6 @@ public class ModHoeItem extends HoeItem implements ModAreaToolItem {
             return InteractionResult.PASS;
         }
 
-        boolean harvested = false;
         for (BlockPos pos : getAreaPositions(
             context.getClickedPos(), context.getClickedFace(), tool
         )) {
@@ -104,7 +102,6 @@ public class ModHoeItem extends HoeItem implements ModAreaToolItem {
                 continue;
             }
 
-            harvested = true;
             if (level.isClientSide) {
                 continue;
             }

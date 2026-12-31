@@ -25,20 +25,20 @@ public class ModShovelItem extends ShovelItem implements ModAreaToolItem {
         super(
             tier,
             new Item.Properties()
-                .component(ModComponents.SIZE.get(), size)
-                .component(ModComponents.DEEP.get(), deep)
+                .component(ModComponents.SIZE, size)
+                .component(ModComponents.DEEP, deep)
                 .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed))
         );
     }
 
     @Override
     public int getSize(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.SIZE.get(), 0);
+        return stack.getOrDefault(ModComponents.SIZE, 0);
     }
 
     @Override
     public int getDeep(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.DEEP.get(), 0);
+        return stack.getOrDefault(ModComponents.DEEP, 0);
     }
 
     @Override
