@@ -1,4 +1,6 @@
 {
+  "advancements.more_tools.netherite_big_hoe.description": "Получи незеритовую большую мотыгу",
+  "advancements.more_tools.netherite_big_hoe.title": "А теперь задумайся, зачем тебе это",
   "item.more_tools.area": "Область действия: [%1$s×%2$s×%3$s]",
   "item.more_tools.diamond_big_hoe": "Алмазная большая мотыга",
   "item.more_tools.diamond_big_hoe_lvl_2": "Алмазная большая мотыга II",

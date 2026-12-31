@@ -18,7 +18,7 @@ public final class ModLanguageProvider extends LanguageProvider {
         translations.forEach(this::add);
     }
 
-    public static final Map<String, String> EN_US = Map.ofEntries(
+    public static final Map<String, String> EN_US = Map.<String, String>ofEntries(
                 Map.entry("mod.more_tools.name", "More Tools"),
                 Map.entry("itemGroup.more_tools.more_tools_group", "More Tools"),
                 Map.entry("item.more_tools.stone_big_shovel", "Stone Big Shovel"),
@@ -26,16 +26,6 @@ public final class ModLanguageProvider extends LanguageProvider {
                 Map.entry("item.more_tools.stone_hammer", "Stone Hammer"),
                 Map.entry("item.more_tools.stone_big_hoe", "Stone Big Hoe"),
                 Map.entry("item.more_tools.stone_omni_tool", "Stone Omni Tool"),
-                Map.entry("item.more_tools.stone_broadsword", "Stone Broadsword"),
-                Map.entry("item.more_tools.stone_dagger", "Stone Dagger"),
-                Map.entry("item.more_tools.iron_broadsword", "Iron Broadsword"),
-                Map.entry("item.more_tools.iron_dagger", "Iron Dagger"),
-                Map.entry("item.more_tools.golden_broadsword", "Golden Broadsword"),
-                Map.entry("item.more_tools.golden_dagger", "Golden Dagger"),
-                Map.entry("item.more_tools.diamond_broadsword", "Diamond Broadsword"),
-                Map.entry("item.more_tools.diamond_dagger", "Diamond Dagger"),
-                Map.entry("item.more_tools.netherite_broadsword", "Netherite Broadsword"),
-                Map.entry("item.more_tools.netherite_dagger", "Netherite Dagger"),
                 Map.entry("item.more_tools.stone_broadsword", "Stone Broadsword"),
                 Map.entry("item.more_tools.stone_dagger", "Stone Dagger"),
                 Map.entry("item.more_tools.iron_big_shovel", "Iron Big Shovel"),
@@ -98,7 +88,7 @@ public final class ModLanguageProvider extends LanguageProvider {
                 Map.entry("advancements.more_tools.netherite_big_hoe.title", "Now think about why you need this"),
                 Map.entry("advancements.more_tools.netherite_big_hoe.description", "Obtain a Netherite Big Hoe")
         );
-    public static final Map<String, String> RU_RU = Map.ofEntries(
+    public static final Map<String, String> RU_RU = Map.<String, String>ofEntries(
                 Map.entry("mod.more_tools.name", "More Tools"),
                 Map.entry("itemGroup.more_tools.more_tools_group", "Инструменты More Tools"),
                 Map.entry("item.more_tools.stone_big_shovel", "Каменная большая лопата"),
@@ -106,16 +96,6 @@ public final class ModLanguageProvider extends LanguageProvider {
                 Map.entry("item.more_tools.stone_hammer", "Каменный молот"),
                 Map.entry("item.more_tools.stone_big_hoe", "Каменная большая мотыга"),
                 Map.entry("item.more_tools.stone_omni_tool", "Каменный универсальный инструмент"),
-                Map.entry("item.more_tools.stone_broadsword", "Каменный палаш"),
-                Map.entry("item.more_tools.stone_dagger", "Каменный кинжал"),
-                Map.entry("item.more_tools.iron_broadsword", "Железный палаш"),
-                Map.entry("item.more_tools.iron_dagger", "Железный кинжал"),
-                Map.entry("item.more_tools.golden_broadsword", "Золотой палаш"),
-                Map.entry("item.more_tools.golden_dagger", "Золотой кинжал"),
-                Map.entry("item.more_tools.diamond_broadsword", "Алмазный палаш"),
-                Map.entry("item.more_tools.diamond_dagger", "Алмазный кинжал"),
-                Map.entry("item.more_tools.netherite_broadsword", "Незеритовый палаш"),
-                Map.entry("item.more_tools.netherite_dagger", "Незеритовый кинжал"),
                 Map.entry("item.more_tools.stone_broadsword", "Каменный палаш"),
                 Map.entry("item.more_tools.stone_dagger", "Каменный кинжал"),
                 Map.entry("item.more_tools.iron_big_shovel", "Железная большая лопата"),

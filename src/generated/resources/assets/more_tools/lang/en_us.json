@@ -1,4 +1,6 @@
 {
+  "advancements.more_tools.netherite_big_hoe.description": "Obtain a Netherite Big Hoe",
+  "advancements.more_tools.netherite_big_hoe.title": "Now think about why you need this",
   "item.more_tools.area": "Area of effect: [%1$s×%2$s×%3$s]",
   "item.more_tools.diamond_big_hoe": "Diamond Big Hoe",
   "item.more_tools.diamond_big_hoe_lvl_2": "Diamond Big Hoe II",

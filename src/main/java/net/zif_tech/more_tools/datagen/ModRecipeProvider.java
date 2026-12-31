@@ -9,13 +9,14 @@ import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemLike;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.data.PackOutput;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.world.level.ItemLike;
 import net.zif_tech.more_tools.MoreTools;
 import net.zif_tech.more_tools.item.ModItems;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -29,7 +30,7 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput output) {
+    protected void buildRecipes(@NotNull RecipeOutput output) {
         Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
 
         // Netherite smithing upgrades.

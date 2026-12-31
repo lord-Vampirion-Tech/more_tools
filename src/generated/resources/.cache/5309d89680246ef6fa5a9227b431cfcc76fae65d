@@ -1,7 +1,8 @@
-// 1.21.1	2026-12-31T19:04:48.4104544	Tags for minecraft:item mod id more_tools
-704916592572bd48d3ef4194d215ff290b8e388d data/minecraft/tags/item/enchantable/durability.json
+// 1.21.1	2026-12-31T22:17:47.0917026	Tags for minecraft:item mod id more_tools
+8d387037e69447b4d92f1e7f6f40903739794acf data/minecraft/tags/item/enchantable/durability.json
 704916592572bd48d3ef4194d215ff290b8e388d data/minecraft/tags/item/enchantable/mining.json
-e38734961dc65ab905fd09e6763aa558247fe353 data/minecraft/tags/item/enchantable/sharp_weapon.json
+704916592572bd48d3ef4194d215ff290b8e388d data/minecraft/tags/item/enchantable/mining_loot.json
+bc04a93016ae9889ab5b14492c26c2e6a8477e75 data/minecraft/tags/item/enchantable/sharp_weapon.json
 5887d0698c17b51e0f557e7626e98541cf6286c7 data/more_tools/tags/item/big_axes.json
 964aba1e7d2285222b5006d69237e087afb396e4 data/more_tools/tags/item/big_hoes.json
 a054116b9ac575469461493438f20c139278a24a data/more_tools/tags/item/big_shovels.json
