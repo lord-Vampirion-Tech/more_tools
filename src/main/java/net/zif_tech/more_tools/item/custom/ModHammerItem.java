@@ -7,17 +7,17 @@ import net.minecraft.world.item.Tier;
 
 public class ModHammerItem extends PickaxeItem {
 
-    public ModHammerItem(
-            Tier tier,
-            float attackDamage,
-            float attackSpeed,
-            Item.Properties properties
-    ) {
-        super(
-                tier,
-                properties.attributes(
-                        DiggerItem.createAttributes(tier, attackDamage, attackSpeed)
-                )
-        );
-    }
+  public ModHammerItem(
+    Tier tier,
+    float attackDamage,
+    float attackSpeed,
+    Item.Properties properties
+  ) {
+    super(
+      tier,
+      properties.attributes(
+        DiggerItem.createAttributes(tier, attackDamage, attackSpeed)
+      )
+    );
+  }
 }
