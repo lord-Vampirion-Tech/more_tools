@@ -2,6 +2,7 @@ package net.zif_tech.more_tools.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.debug.DebugRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,11 +21,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
 public final class ModAreaPreview {
 
   private static final float FILL_ALPHA = 0.12F;
   private static final float OUTLINE_ALPHA = 0.95F;
-  private static final float OUTLINE_THICKNESS = 0.06F;
+  private static final float OUTLINE_THICKNESS = 0.03F;
 
   private static final List<BlockPos> PREVIEW_BLOCKS = new ArrayList<>();
 
@@ -70,17 +72,15 @@ public final class ModAreaPreview {
 
     var buffers = minecraft.renderBuffers().bufferSource();
     try {
-      float fillAlpha = FILL_ALPHA;
-      float outlineAlpha = OUTLINE_ALPHA;
 
       for (BlockPos pos : PREVIEW_BLOCKS) {
         DebugRenderer.renderFilledBox(
           poseStack, buffers,
           new AABB(pos),
-          1.0F, 1.0F, 1.0F, fillAlpha
+          0.0F, 0.5843F, 0.9137F, FILL_ALPHA
         );
       }
-      renderOutline(poseStack, buffers, outlineAlpha);
+      renderOutline(poseStack, buffers);
 
       buffers.endBatch();
     } finally {
@@ -95,9 +95,7 @@ public final class ModAreaPreview {
     return !state.isAir() && hammer.isCorrectToolForDrops(stack, state);
   }
 
-  private static void renderOutline(PoseStack poseStack,
-                                    net.minecraft.client.renderer.MultiBufferSource.BufferSource buffers,
-                                    float alpha) {
+  private static void renderOutline(PoseStack poseStack, MultiBufferSource.BufferSource buffers) {
     Set<BlockPos> blocks = new HashSet<>(PREVIEW_BLOCKS);
     Map<Edge, Set<Direction>> edges = new HashMap<>();
 
@@ -112,27 +110,27 @@ public final class ModAreaPreview {
         }
 
         Point[] corners = switch (face) {
-          case DOWN -> new Point[] {
+          case DOWN -> new Point[]{
             new Point(x, y, z), new Point(x + 1, y, z),
             new Point(x + 1, y, z + 1), new Point(x, y, z + 1)
           };
-          case UP -> new Point[] {
+          case UP -> new Point[]{
             new Point(x, y + 1, z), new Point(x + 1, y + 1, z),
             new Point(x + 1, y + 1, z + 1), new Point(x, y + 1, z + 1)
           };
-          case NORTH -> new Point[] {
+          case NORTH -> new Point[]{
             new Point(x, y, z), new Point(x + 1, y, z),
             new Point(x + 1, y + 1, z), new Point(x, y + 1, z)
           };
-          case SOUTH -> new Point[] {
+          case SOUTH -> new Point[]{
             new Point(x, y, z + 1), new Point(x + 1, y, z + 1),
             new Point(x + 1, y + 1, z + 1), new Point(x, y + 1, z + 1)
           };
-          case WEST -> new Point[] {
+          case WEST -> new Point[]{
             new Point(x, y, z), new Point(x, y, z + 1),
             new Point(x, y + 1, z + 1), new Point(x, y + 1, z)
           };
-          case EAST -> new Point[] {
+          case EAST -> new Point[]{
             new Point(x + 1, y, z), new Point(x + 1, y, z + 1),
             new Point(x + 1, y + 1, z + 1), new Point(x + 1, y + 1, z)
           };
@@ -176,7 +174,7 @@ public final class ModAreaPreview {
       DebugRenderer.renderFilledBox(
         poseStack, buffers,
         new AABB(minX, minY, minZ, maxX, maxY, maxZ),
-        1.0F, 1.0F, 1.0F, alpha
+        0.0F, 0.5843F, 0.9137F, ModAreaPreview.OUTLINE_ALPHA
       );
     }
   }
