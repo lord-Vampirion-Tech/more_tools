@@ -8,25 +8,25 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ModOmniToolItem extends DiggerItem {
-    private final Tier tier;
+  private final Tier tier;
 
-    public ModOmniToolItem(Tier tier, float attackDamage, float attackSpeed) {
-        this(tier, attackDamage, attackSpeed,
-            new Item.Properties().attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed)));
-    }
+  public ModOmniToolItem(Tier tier, float attackDamage, float attackSpeed) {
+    this(tier, attackDamage, attackSpeed,
+      new Item.Properties().attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed)));
+  }
 
-    protected ModOmniToolItem(Tier tier, float attackDamage, float attackSpeed, Item.Properties properties) {
-        super(tier, BlockTags.MINEABLE_WITH_PICKAXE, properties);
-        this.tier = tier;
-    }
+  protected ModOmniToolItem(Tier tier, float attackDamage, float attackSpeed, Item.Properties properties) {
+    super(tier, BlockTags.MINEABLE_WITH_PICKAXE, properties);
+    this.tier = tier;
+  }
 
-    @Override
-    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        return true;
-    }
+  @Override
+  public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+    return true;
+  }
 
-    @Override
-    public float getDestroySpeed(ItemStack stack, BlockState state) {
-        return tier.getSpeed();
-    }
+  @Override
+  public float getDestroySpeed(ItemStack stack, BlockState state) {
+    return tier.getSpeed();
+  }
 }

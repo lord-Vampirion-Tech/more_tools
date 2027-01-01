@@ -9,6 +9,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.zif_tech.more_tools.MoreTools;
+import org.jetbrains.annotations.NotNull;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -23,7 +24,7 @@ public final class ModItemModelProvider implements DataProvider {
     }
 
     @Override
-    public CompletableFuture<?> run(CachedOutput cache) {
+    public @NotNull CompletableFuture<?> run(CachedOutput cache) {
         Path outputFolder = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK);
         List<CompletableFuture<?>> futures = new ArrayList<>();
 
@@ -58,7 +59,7 @@ public final class ModItemModelProvider implements DataProvider {
     }
 
     @Override
-    public String getName() {
+    public @NotNull String getName() {
         return "More Tools Item Models";
     }
 }

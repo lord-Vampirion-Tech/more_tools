@@ -15,55 +15,55 @@ import java.util.List;
 
 public class ModShovelItem extends ShovelItem implements ModAreaToolItem {
 
-    public ModShovelItem(
-        Tier tier,
-        float attackDamage,
-        float attackSpeed,
-        int size,
-        int deep
-    ) {
-        super(
-            tier,
-            new Item.Properties()
-                .component(ModComponents.SIZE, size)
-                .component(ModComponents.DEEP, deep)
-                .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed))
-        );
-    }
+  public ModShovelItem(
+    Tier tier,
+    float attackDamage,
+    float attackSpeed,
+    int size,
+    int deep
+  ) {
+    super(
+      tier,
+      new Item.Properties()
+        .component(ModComponents.SIZE, size)
+        .component(ModComponents.DEEP, deep)
+        .attributes(DiggerItem.createAttributes(tier, attackDamage, attackSpeed))
+    );
+  }
 
-    @Override
-    public int getSize(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.SIZE, 0);
-    }
+  @Override
+  public int getSize(ItemStack stack) {
+    return stack.getOrDefault(ModComponents.SIZE, 0);
+  }
 
-    @Override
-    public int getDeep(ItemStack stack) {
-        return stack.getOrDefault(ModComponents.DEEP, 0);
-    }
+  @Override
+  public int getDeep(ItemStack stack) {
+    return stack.getOrDefault(ModComponents.DEEP, 0);
+  }
 
-    @Override
-    public boolean shouldBreakArea() {
-        return true;
-    }
+  @Override
+  public boolean shouldBreakArea() {
+    return true;
+  }
 
-    @Override
-    public boolean shouldUseArea() {
-        return true;
-    }
+  @Override
+  public boolean shouldUseArea() {
+    return true;
+  }
 
-    @Override
-    public void appendHoverText(
-        ItemStack stack,
-        Item.TooltipContext context,
-        List<Component> tooltip,
-        TooltipFlag flag
-    ) {
-        appendAreaTooltip(stack, tooltip);
-        super.appendHoverText(stack, context, tooltip, flag);
-    }
+  @Override
+  public void appendHoverText(
+    ItemStack stack,
+    Item.TooltipContext context,
+    List<Component> tooltip,
+    TooltipFlag flag
+  ) {
+    appendAreaTooltip(stack, tooltip);
+    super.appendHoverText(stack, context, tooltip, flag);
+  }
 
-    @Override
-    public InteractionResult useOn(UseOnContext context) {
-        return ModCustomItem.useArea(context, areaContext -> super.useOn(areaContext));
-    }
+  @Override
+  public InteractionResult useOn(UseOnContext context) {
+    return ModCustomItem.useArea(context, areaContext -> super.useOn(areaContext));
+  }
 }

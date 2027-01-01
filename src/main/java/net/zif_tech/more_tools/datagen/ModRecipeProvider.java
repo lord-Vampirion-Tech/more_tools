@@ -3,7 +3,6 @@ package net.zif_tech.more_tools.datagen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
-import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +30,7 @@ public final class ModRecipeProvider extends FabricRecipeProvider {
     }
 
     @Override
-    public void generate(RecipeOutput output) {
+    public void buildRecipes(RecipeOutput output) {
         Ingredient stone = Ingredient.of(ItemTags.STONE_TOOL_MATERIALS);
 
         // Netherite smithing upgrades.
